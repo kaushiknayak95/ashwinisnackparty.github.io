@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ashwinisnackparty.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://ashwinisnackparty.com/rice-chakuli.jpg</image:loc><image:title>Rice Chakuli</image:title></image:image>
+    <image:image><image:loc>https://ashwinisnackparty.com/jackfruit-chips.jpg</image:loc><image:title>Jackfruit Chips</image:title></image:image>
+    <image:image><image:loc>https://ashwinisnackparty.com/potato-chips.jpg</image:loc><image:title>Potato Chips</image:title></image:image>
+  </url>
+  <url><loc>https://ashwinisnackparty.com/shipping.html</loc><lastmod>2026-12-03</lastmod><priority>0.4</priority></url>
+  <url><loc>https://ashwinisnackparty.com/refund.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
+  <url><loc>https://ashwinisnackparty.com/privacy.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
+  <url><loc>https://ashwinisnackparty.com/terms.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
+</urlset>

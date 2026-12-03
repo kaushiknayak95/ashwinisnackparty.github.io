@@ -1,0 +1,12 @@
+{
+  "name": "Ashwini's Snack Party",
+  "short_name": "Snack Party",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FDD204",
+  "theme_color": "#FDD204",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
