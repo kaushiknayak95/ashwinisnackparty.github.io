@@ -1572,13 +1572,14 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
 .hero-brand{width:min(100%,430px);filter:drop-shadow(2px 0 0 #fff112) drop-shadow(-2px 0 0 #fff112) drop-shadow(0 2px 0 #fff112) drop-shadow(0 -2px 0 #fff112) drop-shadow(0 20px 44px rgba(255,241,18,.28))}
 @media(max-width:900px){.hero{min-height:0}.hero .hero-grid{grid-template-columns:1fr;padding:44px 0 52px;gap:26px}.hero-art{display:flex;order:-1;justify-content:flex-start}.hero-brand{width:190px}.hero h1{font-size:2.5rem}.hero .hero-copy{font-size:1rem;margin:18px 0 26px}}
 </style>
+<style>section[id]{scroll-margin-top:84px}</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
   <header>
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Ashwini's Snack Party home">
-        <picture><source srcset="brand-logo.webp" type="image/webp"><img class="brand-logo" src="brand-logo.png" width="405" height="248" alt="Ashwini's Snack Party"></picture>
+        <picture><source srcset="brand-logo.webp?v=2" type="image/webp"><img class="brand-logo" src="brand-logo.png?v=2" width="405" height="248" alt="Ashwini's Snack Party"></picture>
         <!-- <span>Ashwini's Snack Party</span> -->
       </a>
       <!-- <nav aria-label="Main navigation">
@@ -1834,7 +1835,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
           <div class="buttons"><a class="btn btn-black" href="#products">Shop snacks</a></div>
         </div>
         <div class="hero-art">
-          <picture><source srcset="brand-logo.webp" type="image/webp"><img class="hero-brand" src="brand-logo.png" width="405" height="248" fetchpriority="high" decoding="async" alt="Ashwini's Snack Party"></picture>
+          <picture><source srcset="brand-logo.webp?v=2" type="image/webp"><img class="hero-brand" src="brand-logo.png?v=2" width="405" height="248" fetchpriority="high" decoding="async" alt="Ashwini's Snack Party"></picture>
         </div>
       </div>
     </section>
@@ -3011,6 +3012,24 @@ document
       .querySelector('nav')
       .classList.toggle('mobile-open');
   });
+
+/* close the mobile menu after choosing a link, tapping outside, or pressing Escape */
+(function(){
+  const nav = document.querySelector('nav');
+  const btn = document.getElementById('menu-button');
+  if(!nav) return;
+  nav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => nav.classList.remove('mobile-open'));
+  });
+  document.addEventListener('click', e => {
+    if(nav.classList.contains('mobile-open') && !nav.contains(e.target) && !(btn && btn.contains(e.target))){
+      nav.classList.remove('mobile-open');
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') nav.classList.remove('mobile-open');
+  });
+})();
 
 
 renderCart();
