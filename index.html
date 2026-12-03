@@ -1627,6 +1627,17 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
 .minus-one{position:absolute;right:48px;top:-6px;background:#fff;color:#0a0a0a;border:1.5px solid #0a0a0a;font-weight:800;font-size:.78rem;padding:2px 9px;border-radius:999px;pointer-events:none;animation:floatDown .7s ease-out forwards}
 #cart-button.dip{animation:cartDip .35s ease-out}
 @media(prefers-reduced-motion:reduce){.card .product-quantity span.dip,.card .product-quantity button.pulse-out,#cart-button.dip{animation:none}.minus-one{animation:none;opacity:0}}
+/* ===== Tidy product cards ===== */
+.product-grid .card .card-body{padding:14px 18px 14px !important}
+.product-grid .card h3{font-size:1.3rem;margin:0;line-height:1.1}
+.product-grid .card .product-bottom{flex-direction:row !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;margin-top:6px !important;padding-top:0;border-top:0}
+.product-grid .card .product-cart-actions{width:auto !important;flex:0 0 auto}
+.product-grid .card .product-quantity{min-width:0 !important;width:122px !important;height:42px;padding:0 4px !important;justify-content:space-between !important}
+.product-grid .card .product-quantity button{min-width:36px !important;min-height:36px !important;height:36px;width:36px}
+.product-grid .card .product-quantity span:not(.plus-one):not(.minus-one){min-width:24px}
+.product-grid .card .product-bottom strong.product-price{display:flex;flex-direction:column;gap:0;line-height:1.1}
+.product-grid .card .product-bottom strong.product-price span:not(.price-value){font-size:.78rem}
+.plus-one{right:4px !important}.minus-one{right:46px !important}
 </style>
 </head>
 <body>
