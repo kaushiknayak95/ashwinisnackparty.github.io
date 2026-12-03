@@ -1605,6 +1605,28 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
 .hero h1 .hl{margin:0 auto}
 .hero .buttons{justify-content:center;margin-top:38px}
 }
+.card .product-cart-actions .add-cart{display:none !important}
+.card .product-cart-actions .product-quantity{width:auto;min-width:150px;justify-content:space-between}
+.card .product-quantity button{min-width:44px;min-height:44px}
+.product-quantity{position:relative}
+@keyframes qtyPop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes plusPulse{0%{box-shadow:0 0 0 0 rgba(255,241,18,.9);background:var(--yellow)}100%{box-shadow:0 0 0 14px rgba(255,241,18,0)}}
+@keyframes floatUp{0%{opacity:0;transform:translateY(6px) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1)}}
+@keyframes cartBump{0%{transform:scale(1)}35%{transform:scale(1.22)}65%{transform:scale(.96)}100%{transform:scale(1)}}
+.card .product-quantity span.pop{animation:qtyPop .38s cubic-bezier(.2,.9,.3,1.4)}
+.card .product-quantity button.pulse{animation:plusPulse .5s ease-out}
+.plus-one{position:absolute;right:6px;top:-6px;background:#0a0a0a;color:var(--yellow);font-weight:900;font-size:.78rem;padding:3px 9px;border-radius:999px;pointer-events:none;animation:floatUp .7s ease-out forwards}
+#cart-button.bump{animation:cartBump .45s ease-out}
+@media(prefers-reduced-motion:reduce){.card .product-quantity span.pop,.card .product-quantity button.pulse,#cart-button.bump{animation:none}.plus-one{animation:none;opacity:0}}
+@keyframes qtyDip{0%{transform:scale(1)}40%{transform:scale(.6)}100%{transform:scale(1)}}
+@keyframes minusPulse{0%{box-shadow:0 0 0 0 rgba(10,10,10,.35)}100%{box-shadow:0 0 0 14px rgba(10,10,10,0)}}
+@keyframes floatDown{0%{opacity:0;transform:translateY(-6px) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translateY(24px) scale(1)}}
+@keyframes cartDip{0%{transform:scale(1)}40%{transform:scale(.88)}100%{transform:scale(1)}}
+.card .product-quantity span.dip{animation:qtyDip .35s ease-out}
+.card .product-quantity button.pulse-out{animation:minusPulse .45s ease-out}
+.minus-one{position:absolute;right:48px;top:-6px;background:#fff;color:#0a0a0a;border:1.5px solid #0a0a0a;font-weight:800;font-size:.78rem;padding:2px 9px;border-radius:999px;pointer-events:none;animation:floatDown .7s ease-out forwards}
+#cart-button.dip{animation:cartDip .35s ease-out}
+@media(prefers-reduced-motion:reduce){.card .product-quantity span.dip,.card .product-quantity button.pulse-out,#cart-button.dip{animation:none}.minus-one{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -1902,7 +1924,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
         <div class="product-cart-actions">
           <div class="product-quantity">
             <button type="button">−</button>
-            <span>1</span>
+            <span>0</span>
             <button type="button">+</button>
           </div>
           <button class="add-cart" type="button" data-product="Rice Chakuli (300g)">Add to Cart</button>
@@ -1926,7 +1948,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
         <div class="product-cart-actions">
           <div class="product-quantity">
             <button type="button">−</button>
-            <span>1</span>
+            <span>0</span>
             <button type="button">+</button>
           </div>
           <button class="add-cart" type="button" data-product="Muruku (200g)">Add to Cart</button>
@@ -1950,7 +1972,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
         <div class="product-cart-actions">
           <div class="product-quantity">
             <button type="button">−</button>
-            <span>1</span>
+            <span>0</span>
             <button type="button">+</button>
           </div>
           <button class="add-cart" type="button" data-product="Tomato Muruku (200g)">Add to Cart</button>
@@ -1974,7 +1996,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
         <div class="product-cart-actions">
           <div class="product-quantity">
             <button type="button">−</button>
-            <span>1</span>
+            <span>0</span>
             <button type="button">+</button>
           </div>
           <button class="add-cart" type="button" data-product="Potato Chakuli (200g)">Add to Cart</button>
@@ -1998,7 +2020,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
         <div class="product-cart-actions">
           <div class="product-quantity">
             <button type="button">−</button>
-            <span>1</span>
+            <span>0</span>
             <button type="button">+</button>
           </div>
           <button class="add-cart" type="button" data-product="Palak Chakuli (200g)">Add to Cart</button>
@@ -2022,7 +2044,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
         <div class="product-cart-actions">
           <div class="product-quantity">
             <button type="button">−</button>
-            <span>1</span>
+            <span>0</span>
             <button type="button">+</button>
           </div>
           <button class="add-cart" type="button" data-product="Rice Chakuli (200g)">Add to Cart</button>
@@ -2046,7 +2068,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
         <div class="product-cart-actions">
           <div class="product-quantity">
             <button type="button">−</button>
-            <span>1</span>
+            <span>0</span>
             <button type="button">+</button>
           </div>
           <button class="add-cart" type="button" data-product="Koduballe (200g)">Add to Cart</button>
@@ -2070,7 +2092,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
         <div class="product-cart-actions">
           <div class="product-quantity">
             <button type="button">−</button>
-            <span>1</span>
+            <span>0</span>
             <button type="button">+</button>
           </div>
           <button class="add-cart" type="button" data-product="Nippat (200g)">Add to Cart</button>
@@ -3065,7 +3087,60 @@ document
   });
 })();
 
-
+/* ===== Live product steppers: + / − on a product card change the cart directly ===== */
+function changeProductQuantity(button, change){
+  const box = button.closest('.product-cart-actions');
+  const name = box.querySelector('.add-cart').dataset.product;
+  const item = cart.find(i => i.name === name);
+  if(!item){
+    if(change > 0 && PRODUCTS[name]){
+      cart.push({ name: name, price: PRODUCTS[name].price, quantity: 1 });
+      saveCart(); renderCart();
+      addedFeedback(button, box);
+    }
+    return;
+  }
+  const before = item.quantity;
+  changeQuantity(name, change);
+  if(change > 0 && item.quantity > before) addedFeedback(button, box);
+  if(change < 0) removedFeedback(button, box);
+}
+function removedFeedback(button, box){
+  const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  restart(box.querySelector('.product-quantity span'), 'dip');
+  restart(button, 'pulse-out');
+  const q = box.querySelector('.product-quantity');
+  const tag = document.createElement('span');
+  tag.className = 'minus-one'; tag.textContent = '−1 removed';
+  q.appendChild(tag);
+  setTimeout(() => tag.remove(), 750);
+  const cb = document.getElementById('cart-button');
+  if(cb) restart(cb, 'dip');
+}
+function addedFeedback(button, box){
+  const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  restart(box.querySelector('.product-quantity span'), 'pop');
+  restart(button, 'pulse');
+  const q = box.querySelector('.product-quantity');
+  const tag = document.createElement('span');
+  tag.className = 'plus-one'; tag.textContent = '+1 added';
+  q.appendChild(tag);
+  setTimeout(() => tag.remove(), 750);
+  const cb = document.getElementById('cart-button');
+  if(cb) restart(cb, 'bump');
+}
+function syncProductSteppers(){
+  document.querySelectorAll('.product-cart-actions').forEach(box => {
+    const btn = box.querySelector('.add-cart');
+    if(!btn) return;
+    const item = cart.find(i => i.name === btn.dataset.product);
+    box.querySelector('.product-quantity span').textContent = item ? item.quantity : 0;
+  });
+}
+(function(){
+  const baseRender = renderCart;
+  renderCart = function(){ baseRender.apply(this, arguments); syncProductSteppers(); };
+})();
 renderCart();
 </script>
 </body>
