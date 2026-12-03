@@ -1573,6 +1573,29 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
 @media(max-width:900px){.hero{min-height:0}.hero .hero-grid{grid-template-columns:1fr;padding:44px 0 52px;gap:26px}.hero-art{display:flex;order:-1;justify-content:flex-start}.hero-brand{width:190px}.hero h1{font-size:2.5rem}.hero .hero-copy{font-size:1rem;margin:18px 0 26px}}
 </style>
 <style>section[id]{scroll-margin-top:84px}</style>
+<style>
+/* ===== Clean white hero ===== */
+.hero{background:#fff !important;background-image:none !important;min-height:0 !important;border-bottom:1px solid rgba(5,5,5,.1) !important}
+.hero .hero-grid{grid-template-columns:1.1fr .9fr;gap:48px;padding:64px 0 70px}
+.hero h1{color:#0a0a0a !important;font-size:clamp(2.4rem,5.2vw,4.4rem)}
+.hero h1 .hl{color:#0a0a0a !important;display:block;background:linear-gradient(transparent 62%,var(--yellow) 62%);width:fit-content}
+.hero .hero-copy{color:#444 !important}
+.hero .btn-black{background:#0a0a0a !important;color:#fff !important;border-color:#0a0a0a !important}
+.hero .btn-black:hover{background:#2a2a2a !important}
+.hero-list{width:100%;max-width:420px;border:1.5px solid #0a0a0a;border-radius:20px;padding:22px 24px;background:#fff}
+.hl-title{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.hero-list ul{list-style:none;margin:0;padding:0}
+.hero-list li a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid rgba(5,5,5,.12);color:#0a0a0a;text-decoration:none;font-weight:700}
+.hero-list li:first-child a{border-top:0}
+.hero-list .pn small{font-weight:500;color:#666;margin-left:8px}
+.hero-list .pp{font-weight:800}
+.hero-list li a:hover{background:#fffbd1}
+@media(max-width:900px){.hero .hero-grid{grid-template-columns:1fr;padding:36px 0 44px;gap:28px}.hero-art{order:0 !important;display:flex;justify-content:stretch}.hero-list{max-width:none}.hero h1{font-size:2.5rem}}
+.cart-drawer:not(.open){box-shadow:none !important;visibility:hidden}.cart-drawer.open{visibility:visible}
+.hero-image{width:100%;max-width:460px;aspect-ratio:4/5;border-radius:24px;background:transparent;overflow:hidden}
+.hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){.hero-image{display:none}.hero-image:has(img){display:block;max-width:none;aspect-ratio:4/3}}
+</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
@@ -1835,7 +1858,8 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
           <div class="buttons"><a class="btn btn-black" href="#products">Shop snacks</a></div>
         </div>
         <div class="hero-art">
-          <picture><source srcset="brand-logo.webp?v=2" type="image/webp"><img class="hero-brand" src="brand-logo.png?v=2" width="405" height="248" fetchpriority="high" decoding="async" alt="Ashwini's Snack Party"></picture>
+          <!-- HERO IMAGE SLOT: empty for now. Later put the photo inside, e.g. <img src="hero.jpg" alt="Ashwini's snacks"> -->
+          <div class="hero-image"></div>
         </div>
       </div>
     </section>
