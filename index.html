@@ -41,7 +41,7 @@
    "@id": "https://ashwinisnackparty.com/#business",
    "name": "Ashwini's Snack Party",
    "url": "https://ashwinisnackparty.com/",
-   "description": "Snack brand: rice chakuli, muruku, tomato muruku, potato chakuli, palak chakuli, koduballe and nippat. Retail and wholesale.",
+   "description": "Crunchy South Indian snacks: rice chakuli, muruku, tomato muruku, potato chakuli, palak chakuli, koduballe and nippat. Order online with delivery across India.",
    "logo": "https://ashwinisnackparty.com/icon-512.png",
    "image": "https://ashwinisnackparty.com/og-image.jpg",
    "telephone": "+917019259405",
@@ -1661,6 +1661,20 @@ nav{font-size:.85rem !important;gap:22px !important}
 /* Contact looks like the other menu links */
 .nav-cta,nav .nav-cta,nav.mobile-open .nav-cta{background:transparent !important;color:var(--black) !important;border:0 !important;border-radius:0 !important;padding:0 !important;font-weight:inherit !important;font-size:inherit !important}
 @media(max-width:900px){nav.mobile-open .nav-cta{padding:14px 16px !important;border-radius:12px !important;font-weight:800 !important}nav.mobile-open .nav-cta:hover{background:var(--yellow) !important}}
+/* ===== About section: original black/yellow look, new copy + FAQ ===== */
+.about-copy h2{font-size:clamp(2.2rem,4.2vw,3.7rem)}
+.about-copy p{margin-top:16px}
+.about-copy p + p{margin-top:12px}
+.about-copy .mini-list{margin-top:26px}
+.faq{margin-top:56px;max-width:820px}
+.faq h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:12px}
+.faq details{border-top:1.5px solid rgba(5,5,5,.25);padding:16px 0}
+.faq details:last-of-type{border-bottom:1.5px solid rgba(5,5,5,.25)}
+.faq summary{cursor:pointer;font-weight:800;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:700;font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:10px 0 0;color:#262626;line-height:1.6;max-width:680px}
 </style>
 </head>
 <body>
@@ -1679,8 +1693,7 @@ nav{font-size:.85rem !important;gap:22px !important}
       <nav aria-label="Main navigation">
 <a href="#home">Home</a>
 <a href="#products">Products</a>
-<a href="#about">About</a>
-<a href="#quality">Quality</a>
+<a href="#quality">About</a>
 <a href="#contact" class="nav-cta">Contact</a>
   </nav>
 
@@ -2181,7 +2194,7 @@ nav{font-size:.85rem !important;gap:22px !important}
     <section class="about" id="about">
       <div class="container about-grid">
         <div class="about-box"><div class="kicker">The brand</div><div class="big">Snack<br>Happy.</div></div>
-        <div class="about-copy"><div class="kicker">About us</div><h2>A little crunch can make the day better.</h2><p>Ashwini's Snack Party is a modern snack brand built around familiar flavours, playful branding and the simple joy of a good crunch. </p><div class="mini-list"><div>Classic favourites</div><div>Made for sharing</div><div>Retail &amp; wholesale</div><div>Quality you can taste</div></div></div>
+        <div class="about-copy"><div class="kicker">About us</div><h2>Crunchy South Indian snacks, made to be shared.</h2><p>Ashwini's Snack Party is all about the snacks that make a house feel like home: crisp rice chakuli, muruku, koduballe and nippat, the kind you reach for with a cup of tea and pass around the table.</p><p>Every batch is made with care and every pack is closed with one idea in mind: that first satisfying crunch. Order online and we deliver across India.</p></div>
       </div>
     </section>
 
