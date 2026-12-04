@@ -1956,7 +1956,7 @@ footer h3,footer h4,footer strong{font-weight:600}
 /* Why Ashwini's band keeps original look; heading font */
 .band h2,.band .kicker,.band,.band *{font-family:Arial,Helvetica,sans-serif !important}
 .band h2{font-size:clamp(2.5rem,5vw,4.7rem) !important;line-height:.9 !important;letter-spacing:-.06em !important;text-transform:uppercase !important;font-weight:700 !important;color:inherit !important}
-.band-logo{height:72px;width:auto;display:block;margin-bottom:18px;border-radius:14px;box-shadow:0 0 0 2px #fdd204}
+.band-logo{height:72px;width:auto;display:block;margin-bottom:18px;border-radius:14px}
 /* Pick your crunch: same style as hero heading */
 .products .section-head h2{font-size:clamp(2.1rem,3.6vw,3.7rem) !important;line-height:1.06 !important;letter-spacing:-.03em !important;text-transform:none !important;font-weight:800 !important;color:#0a0a0a !important}
 .products .section-head h2 .hl{display:block;width:fit-content;background:linear-gradient(transparent 62%,#fdd204 62%)}
@@ -2049,6 +2049,20 @@ footer h3,footer h4,footer strong{font-weight:600}
 <style>
 .hl-bar{background:linear-gradient(transparent 62%,#fdd204 62%);padding:0 2px}
 .reviews h2{font-size:clamp(2.1rem,3.6vw,3.7rem) !important;line-height:1.06 !important;letter-spacing:-.03em !important;font-weight:800 !important;color:#0a0a0a !important}
+</style>
+<style>
+.site-footer{background:#000;color:#fff;font-family:var(--ff)}
+.site-footer .ft{width:min(1180px,calc(100% - 40px));margin:auto;padding:54px 0 44px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1.3fr;gap:36px}
+.site-footer .ft h3{margin:0 0 18px;font-size:1.1rem;font-weight:600;color:#fff;text-transform:none;letter-spacing:0;line-height:1.3}
+.site-footer .ft a,.site-footer .ft p{display:block;margin:0 0 11px;color:#bdbdbd;font-size:.92rem;font-weight:400;text-decoration:none;line-height:1.45}
+.site-footer .ft a:hover{color:#fff}
+.site-footer .flogo img{height:78px;width:auto;border-radius:12px;margin-bottom:22px}
+.site-footer .social{display:flex;gap:14px}
+.site-footer .social a{margin:0;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#000}
+.site-footer .social svg{width:22px;height:22px}
+.site-footer .fbar{border-top:1px solid #1f1f1f}
+.site-footer .fbar div{width:min(1180px,calc(100% - 40px));margin:auto;padding:18px 0 22px;font-size:.82rem;color:#9a9a9a}
+@media(max-width:900px){.site-footer .ft{grid-template-columns:1fr 1fr;gap:30px 24px}.site-footer .flogo{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -2685,24 +2699,17 @@ footer h3,footer h4,footer strong{font-weight:600}
     </section>
   </main>
 
-<footer>
-  <div class="container footer-inner">
-
-    <div>
-      <strong>Ashwini's Snack Party</strong>
-      <small>© 2026 Ashwini's Snack Party. All rights reserved.</small>
-      <small>Udupi, Karnataka, India · <a href="mailto:hello@ashwinisnackparty.com">hello@ashwinisnackparty.com</a></small>
-    </div>
-
-    <div class="footer-links">
-      <a href="shipping.html">Shipping &amp; Returns</a>
-      <a href="terms.html">Terms &amp; Policies</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="refund.html">Refund Policy</a>
-    </div>
-
+<div class="site-footer" role="contentinfo">
+  <div class="ft">
+    <div class="flogo"><a href="#home" aria-label="Ashwini's Snack Party home"><picture><source srcset="brand-logo.webp?v=2" type="image/webp"><img src="brand-logo.png?v=2" width="405" height="248" alt="Ashwini's Snack Party"></picture></a>
+      <div class="social"><a href="https://www.instagram.com/ashwinisnackparty/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://wa.me/917019259405" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c.4 2.4 2.600 4.600 5 5l1.200-1.200-2-1-.8.800c-.8-.4-1.800-1.400-2.200-2.200l.8-.8-1-2L9 9.500z" fill="currentColor" stroke="none"/></svg></a></div></div>
+    <div><h3>Learn</h3><a href="#about">About Us</a><a href="#quality">Why Ashwini's</a><a href="#reviews">Reviews</a><a href="#contact">Contact Us</a></div>
+    <div><h3>Shop</h3><a href="#products">Rice Chakuli</a><a href="#products">Muruku</a><a href="#products">Tomato Muruku</a><a href="#products">Potato Chakuli</a><a href="#products">Palak Chakuli</a><a href="#products">Baby Chakli</a><a href="#products">Koduballe</a><a href="#products">Nippat</a></div>
+    <div><h3>Legal Info</h3><a href="terms.html">Terms &amp; Policies</a><a href="privacy.html">Privacy Policy</a><a href="shipping.html">Shipping &amp; Returns</a><a href="refund.html">Refund Policy</a></div>
+    <div><h3>Contact</h3><p>Ashwini's Snack Party<br>Udupi, Karnataka, India</p><a href="mailto:hello@ashwinisnackparty.com">hello@ashwinisnackparty.com</a><a href="tel:+917019259405">+91 70192 59405</a></div>
   </div>
-</footer>
+  <div class="fbar"><div>© 2026 Ashwini's Snack Party. All rights reserved.</div></div>
+</div>
   
   <script>
 const PRODUCTS = {
