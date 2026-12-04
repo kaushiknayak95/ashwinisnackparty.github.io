@@ -3753,5 +3753,13 @@ renderCart();
   ['cart-drawer','checkout-screen'].forEach(function(id){ var el = document.getElementById(id); if (el) mo.observe(el, {attributes:true, attributeFilter:['class']}); });
 })();
 </script>
+<script>
+/* open the cart when arriving from a policy page via index.html#cart */
+(function(){
+  if (location.hash !== '#cart') return;
+  function go(){ try{ openCart(); }catch(e){} try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+</script>
 </body>
 </html>

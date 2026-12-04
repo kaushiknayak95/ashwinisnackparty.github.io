@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en-IN">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,237 +21,75 @@
 
   <title>Refund Policy | Ashwini's Snack Party</title>
 
-  <style>
-
-    :root{
-      --yellow:#FDD204;
-      --black:#050505;
-      --white:#fffdf4;
-      --cream:#fff7cc;
-      --max:900px;
-    }
-
-    *{
-      box-sizing:border-box;
-    }
-
-    body{
-      margin:0;
-      font-family:Arial,Helvetica,sans-serif;
-      background:var(--white);
-      color:var(--black);
-      line-height:1.6;
-    }
-
-    a{
-      color:inherit;
-    }
-
-    .container{
-      width:min(var(--max),calc(100% - 36px));
-      margin:auto;
-    }
-
-    header{
-      background:var(--yellow);
-      border-bottom:2px solid var(--black);
-    }
-
-    .header-inner{
-      min-height:78px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:20px;
-    }
-
-    .brand{
-      text-decoration:none;
-      font-size:1.05rem;
-      font-weight:900;
-    }
-
-    .back-home{
-      display:inline-flex;
-      align-items:center;
-      gap:7px;
-      padding:10px 16px;
-      border-radius:999px;
-      background:var(--black);
-      color:var(--yellow);
-      text-decoration:none;
-      font-size:.82rem;
-      font-weight:900;
-    }
-
-    main{
-      padding:55px 0 70px;
-    }
-
-    .page-header{
-      margin-bottom:38px;
-    }
-
-    .eyebrow{
-      display:inline-block;
-      margin-bottom:10px;
-      font-size:.75rem;
-      font-weight:900;
-      text-transform:uppercase;
-      letter-spacing:.12em;
-    }
-
-    h1{
-      margin:0 0 14px;
-      font-size:clamp(2.2rem,6vw,4rem);
-      line-height:.98;
-      letter-spacing:-.05em;
-    }
-
-    .intro{
-      max-width:700px;
-      margin:0;
-      color:#444;
-    }
-
-    .policy-section{
-      margin-top:34px;
-      padding:25px;
-      border:2px solid var(--black);
-      border-radius:18px;
-      background:var(--cream);
-    }
-
-    .policy-section h2{
-      margin:0 0 12px;
-      font-size:1.25rem;
-      line-height:1.2;
-    }
-
-    .policy-section p{
-      margin:8px 0;
-    }
-
-    .policy-section ul{
-      margin:12px 0 0;
-      padding-left:22px;
-    }
-
-    .policy-section li{
-      margin:7px 0;
-    }
-
-    .highlight{
-      background:var(--yellow);
-    }
-
-    .contact-box{
-      margin-top:34px;
-      padding:25px;
-      border-radius:18px;
-      background:var(--black);
-      color:var(--white);
-    }
-
-    .contact-box h2{
-      margin:0 0 8px;
-      color:var(--yellow);
-    }
-
-    .contact-box a{
-      color:var(--yellow);
-      font-weight:800;
-    }
-
-    footer{
-      background:var(--black);
-      color:#aaa;
-    }
-
-    .footer-inner{
-      min-height:100px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:20px;
-    }
-
-    .footer-inner strong{
-      display:block;
-      color:var(--yellow);
-      margin-bottom:4px;
-    }
-
-    .footer-inner small{
-      font-size:.75rem;
-    }
-
-    @media(max-width:600px){
-
-      .container{
-        width:min(var(--max),calc(100% - 28px));
-      }
-
-      .header-inner{
-        min-height:70px;
-      }
-
-      .brand{
-        font-size:.95rem;
-      }
-
-      .back-home{
-        padding:9px 13px;
-        font-size:.75rem;
-      }
-
-      main{
-        padding:40px 0 55px;
-      }
-
-      .policy-section{
-        padding:20px;
-        border-radius:15px;
-      }
-
-      .contact-box{
-        padding:20px;
-        border-radius:15px;
-      }
-
-      .footer-inner{
-        padding:24px 0;
-        align-items:flex-start;
-        flex-direction:column;
-      }
-
-    }
-
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#FDD204;--ink:#1a1a1a;--text:#333;--ff:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--ff);background:#fff;color:var(--text);line-height:1.6;font-size:16px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.announcement{background:#000;color:#fff;text-align:center;font-size:.78rem;font-weight:600;letter-spacing:.06em;padding:8px 15px}
+.site-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ececec}
+.hdr{width:min(1180px,calc(100% - 40px));margin:auto;height:84px;display:flex;align-items:center;gap:24px}
+.hdr .logo img{height:60px;width:auto}
+.hdr nav{margin-left:auto;display:flex;gap:30px;align-items:center}
+.hdr nav a{text-decoration:none;font-weight:500;font-size:.98rem;color:#1a1a1a}
+.hdr nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hdr nav a.cart-link{color:var(--yellow)}
+.cart-link{display:inline-flex;align-items:center;gap:10px;background:#000;color:var(--yellow);padding:11px 16px;border-radius:999px;text-decoration:none;font-weight:700}
+.cart-link svg{width:19px;height:19px}
+.cart-count{background:var(--yellow);color:#000;border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font-size:.76rem;font-weight:800;padding:0 4px}
+main{padding:56px 0 84px}
+.wrap{width:min(860px,calc(100% - 40px));margin:auto}
+.eyebrow{display:none}
+h1{margin:0 0 14px;text-align:center;font-size:clamp(2.1rem,4.6vw,3.2rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#0a0a0a}
+.intro{text-align:center;max-width:680px;margin:0 auto 38px;color:#555;font-size:1.02rem}
+.policy-section{margin:30px 0 0;padding:0;border:0;background:none}
+.policy-section h2{margin:0 0 8px;font-size:1.06rem;line-height:1.35;font-weight:700;color:#111}
+.policy-section p{margin:8px 0;font-size:.98rem;color:var(--text)}
+.policy-section ul{margin:10px 0 0;padding-left:22px}
+.policy-section li{margin:6px 0;font-size:.98rem}
+.policy-section a{color:#000;text-decoration:underline;text-underline-offset:3px}
+.contact-box{margin-top:40px;padding:22px 24px;border-radius:14px;background:#f5f5f5;color:var(--text)}
+.contact-box h2{margin:0 0 8px;font-size:1.06rem;font-weight:700;color:#111}
+.contact-box p{margin:6px 0;font-size:.98rem}
+.contact-box a{color:#000;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+footer.site-footer{background:#000;color:#fff;margin-top:0}
+.ft{width:min(1180px,calc(100% - 40px));margin:auto;padding:54px 0 44px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1.3fr;gap:36px}
+.ft h3{margin:0 0 18px;font-size:1.1rem;font-weight:600;color:#fff}
+.ft a,.ft p{display:block;margin:0 0 11px;color:#bdbdbd;font-size:.92rem;text-decoration:none;line-height:1.45}
+.ft a:hover{color:#fff}
+.ft .flogo img{height:78px;width:auto;border-radius:12px;margin-bottom:22px;box-shadow:0 0 0 2px #FDD204}
+.social{display:flex;gap:14px}
+.social a{margin:0;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#000}
+.social svg{width:22px;height:22px}
+.fbar{border-top:1px solid #1f1f1f}
+.fbar div{width:min(1180px,calc(100% - 40px));margin:auto;padding:18px 0 22px;font-size:.82rem;color:#9a9a9a}
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr;gap:30px 24px}.ft .flogo{grid-column:1/-1}}
+@media(max-width:640px){
+  .hdr{height:68px;gap:12px}.hdr .logo img{height:46px}
+  .hdr nav{gap:16px}.hdr nav a.opt{display:none}
+  .cart-link{padding:9px 13px}
+  main{padding:38px 0 60px}
+}
+</style>
 </head>
-
 <body>
+<div class="announcement">🚚 Free shipping above ₹499</div>
+<header class="site-header"><div class="hdr">
+  <a class="logo" href="index.html" aria-label="Ashwini's Snack Party home"><picture><source srcset="brand-logo.webp?v=2" type="image/webp"><img src="brand-logo.png?v=2" width="405" height="248" alt="Ashwini's Snack Party"></picture></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html#products">Shop</a>
+    <a class="opt" href="index.html#about">About</a>
+    <a class="opt" href="index.html#reviews">Reviews</a>
+    <a class="opt" href="index.html#contact">Contact</a>
+    <a class="cart-link" href="index.html#cart" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6"/></svg><span class="cart-count" id="cart-count">0</span></a>
+  </nav>
+</div></header>
+<main>
 
-  <header>
-
-    <div class="container header-inner">
-
-      <a class="brand" href="index.html">
-        Ashwini's Snack Party
-      </a>
-
-      <a class="back-home" href="index.html">
-        ← Back to Home
-      </a>
-
-    </div>
-
-  </header>
-
-
-  <main>
-
-    <div class="container">
+    <div class="wrap">
 
       <div class="page-header">
 
@@ -460,34 +297,19 @@
     </div>
 
   </main>
-
-
-  <footer>
-
-    <div class="container footer-inner">
-
-      <div>
-
-        <strong>Ashwini's Snack Party</strong>
-
-        <small>
-          © 2026 Ashwini's Snack Party. All rights reserved.
-        </small>
-
-      </div>
-
-      <div>
-
-        <small>
-          Refund Policy
-        </small>
-
-      </div>
-
-    </div>
-
-  </footer>
-
+<footer class="site-footer">
+  <div class="ft">
+    <div class="flogo"><a href="index.html" aria-label="Ashwini's Snack Party home"><picture><source srcset="brand-logo.webp?v=2" type="image/webp"><img src="brand-logo.png?v=2" width="405" height="248" alt="Ashwini's Snack Party"></picture></a>
+      <div class="social"><a href="https://www.instagram.com/ashwinisnackparty/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://wa.me/917019259405" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5.1A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c.4 2.4 2.600 4.600 5 5l1.200-1.200-2-1-.8.800c-.8-.4-1.800-1.400-2.200-2.200l.8-.8-1-2L9 9.500z" fill="currentColor" stroke="none"/></svg></a></div></div>
+    <div><h3>Learn</h3><a href="index.html#about">About Us</a><a href="index.html#quality">Why Ashwini's</a><a href="index.html#reviews">Reviews</a><a href="index.html#contact">Contact Us</a></div>
+    <div><h3>Shop</h3><a href="index.html#products">Rice Chakuli</a><a href="index.html#products">Muruku</a><a href="index.html#products">Tomato Muruku</a><a href="index.html#products">Potato Chakuli</a><a href="index.html#products">Palak Chakuli</a><a href="index.html#products">Baby Chakli</a><a href="index.html#products">Koduballe</a><a href="index.html#products">Nippat</a></div>
+    <div><h3>Legal Info</h3><a href="terms.html">Terms &amp; Policies</a><a href="privacy.html">Privacy Policy</a><a href="shipping.html">Shipping &amp; Returns</a><a href="refund.html">Refund Policy</a></div>
+    <div><h3>Contact</h3><p>Ashwini's Snack Party<br>Udupi, Karnataka, India</p><a href="mailto:hello@ashwinisnackparty.com">hello@ashwinisnackparty.com</a><a href="tel:+917019259405">+91 70192 59405</a></div>
+  </div>
+  <div class="fbar"><div>© 2026 Ashwini's Snack Party. All rights reserved.</div></div>
+</footer>
+<script>
+(function(){try{var c=JSON.parse(localStorage.getItem('ashwiniCart'))||[];var n=c.reduce(function(a,i){return a+(+i.quantity||0)},0);document.getElementById('cart-count').textContent=n;}catch(e){}})();
+</script>
 </body>
-
 </html>
