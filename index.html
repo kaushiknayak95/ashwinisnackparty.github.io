@@ -2035,6 +2035,11 @@ footer h3,footer h4,footer strong{font-weight:600}
   .rv-card blockquote{font-size:1rem !important}
 }
 </style>
+<style>
+.checkout-screen,.checkout-container,.checkout-grid,.cart-scroll{overscroll-behavior:contain}
+.checkout-screen{touch-action:pan-y}
+@media(max-width:560px){.checkout-container{max-height:calc(100dvh - 12px) !important}}
+</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
@@ -3718,6 +3723,28 @@ renderCart();
   var b2 = renderCart;
   renderCart = function(){ b2.apply(this, arguments); mark(); };
   mark();
+})();
+</script>
+<script>
+/* iOS-proof scroll lock: page behind the cart / checkout must not move */
+(function(){
+  var locked = false, y = 0;
+  function isOpen(){
+    var a = document.getElementById('cart-drawer'), b = document.getElementById('checkout-screen');
+    return (a && a.classList.contains('open')) || (b && b.classList.contains('open'));
+  }
+  function lock(){
+    if (locked) return; locked = true; y = window.pageYOffset || 0;
+    var b = document.body.style; b.position = 'fixed'; b.top = (-y) + 'px'; b.left = '0'; b.right = '0'; b.width = '100%';
+  }
+  function unlock(){
+    if (!locked) return; locked = false;
+    var b = document.body.style; b.position = ''; b.top = ''; b.left = ''; b.right = ''; b.width = '';
+    var h = document.documentElement, old = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, y); h.style.scrollBehavior = old;
+  }
+  function sync(){ isOpen() ? lock() : unlock(); }
+  var mo = new MutationObserver(sync);
+  ['cart-drawer','checkout-screen'].forEach(function(id){ var el = document.getElementById(id); if (el) mo.observe(el, {attributes:true, attributeFilter:['class']}); });
 })();
 </script>
 </body>
