@@ -1641,6 +1641,9 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
 .product-grid .card .product-bottom strong.product-price{display:flex;flex-direction:column;gap:0;line-height:1.1}
 .product-grid .card .product-bottom strong.product-price span:not(.price-value){font-size:.78rem}
 .plus-one{right:4px !important}.minus-one{right:46px !important}
+.hero-image{aspect-ratio:auto !important;max-width:none !important;height:min(560px,64vh);display:flex !important;justify-content:center;align-items:center}
+.hero-image img{width:auto !important;height:100% !important;max-width:100%;object-fit:contain !important}
+@media(max-width:900px){.hero-image{height:340px;aspect-ratio:auto !important}}
 </style>
 </head>
 <body>
@@ -1933,7 +1936,7 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
         </div>
         <div class="hero-art">
           <!-- HERO IMAGE SLOT: empty for now. Later put the photo inside, e.g. <img src="hero.jpg" alt="Ashwini's snacks"> -->
-          <div class="hero-image"></div>
+          <div class="hero-image"><img src="hero-chakli.webp" width="590" height="1200" alt="Crispy golden chakuli spirals" fetchpriority="high" decoding="async"></div>
         </div>
       </div>
     </section>
