@@ -2026,6 +2026,15 @@ footer h3,footer h4,footer strong{font-weight:600}
   window.addEventListener('load', function(){ var n; try{ n = performance.getEntriesByType('navigation')[0]; }catch(x){} if (n && n.type === 'reload') { top(); setTimeout(top,60); } });
 })();
 </script>
+<style>
+/* reviews: swipe sideways on phones/tablets */
+@media(max-width:900px){
+  .rv-grid{display:flex !important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -20px;scroll-padding:0 20px;padding:2px 20px 10px}
+  .rv-grid::-webkit-scrollbar{display:none}
+  .rv-card{flex:0 0 78%;scroll-snap-align:start;padding:18px !important}
+  .rv-card blockquote{font-size:1rem !important}
+}
+</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
