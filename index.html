@@ -202,9 +202,9 @@
   },
 {
    "@type": "Product",
-   "name": "Rice Chakuli (200g)",
-   "description": "Light, crisp rice chakuli (murukku), freshly made.",
-   "image": "https://ashwinisnackparty.com/og-image.jpg",
+   "name": "Baby Chakli (200g)",
+   "description": "Crunchy baby chakli, a small South Indian murukku snack.",
+   "image": "https://ashwinisnackparty.com/images/baby-chakli-200g/1.webp",
    "brand": {
     "@type": "Brand",
     "name": "Ashwini's Snack Party"
@@ -1701,6 +1701,18 @@ gtag('config', 'G-BY62BQ5RY7');
 .rv-card figcaption span{font-size:.8rem;color:#666}
 .rv-note{margin:18px 0 0;font-size:.8rem;color:#666}
 </style>
+<style>
+.gallery{position:relative;width:100%;height:100%;background:#fff}
+.g-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.g-track::-webkit-scrollbar{display:none}
+.g-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.g-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#000;font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.g-prev{left:8px}.g-next{right:8px}
+@media(hover:hover) and (pointer:fine){.gallery:hover .g-nav{display:block}}
+.g-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.g-dots button{pointer-events:auto;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.28);cursor:pointer}
+.g-dots button.on{background:#000;width:18px;border-radius:6px}
+</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
@@ -2132,10 +2144,15 @@ gtag('config', 'G-BY62BQ5RY7');
   <!-- RICE CHAKULI (200G) -->
   <article class="card" data-product="Rice Chakuli (200g)">
     <div class="card-top">
-      <div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div>
+      <div class="gallery" data-gallery>
+        <div class="g-track"><img src="images/baby-chakli-200g/1.webp" width="1200" height="1200" alt="Baby Chakli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"><img src="images/baby-chakli-200g/2.webp" width="1200" height="1200" alt="Baby Chakli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"><img src="images/baby-chakli-200g/3.webp" width="1200" height="1200" alt="Baby Chakli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div>
+        <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
+        <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
+        <div class="g-dots"></div>
+      </div>
     </div>
     <div class="card-body">
-      <h3>Rice Chakuli</h3>
+      <h3>Baby Chakli</h3>
       <div class="product-bottom">
         <strong class="product-price">
           <span class="price-value">₹65</span>
@@ -2336,6 +2353,10 @@ const PRODUCTS = {
 };
 
 
+/* Shown to customers. Internal keys stay the same because the payment Worker uses them. */
+const DISPLAY_NAMES = { "Rice Chakuli (200g)": "Baby Chakli (200g)" };
+function displayName(n){ return DISPLAY_NAMES[n] || n; }
+
 let cart = [];
 try {
   cart = JSON.parse(localStorage.getItem('ashwiniCart')) || [];
@@ -2427,7 +2448,7 @@ const total = `₹${(amountPaise / 100).toFixed(2)}`;
                                                                              
 const orderItems = completedCart.map(item => `
   <div class="confirmation-item">
-<span>${escapeHTML(item.name)} × ${escapeHTML(item.quantity)}</span>    <strong>₹${item.price * item.quantity}</strong>
+<span>${escapeHTML(displayName(item.name))} × ${escapeHTML(item.quantity)}</span>    <strong>₹${item.price * item.quantity}</strong>
   </div>
 `).join('');
   
@@ -2741,7 +2762,7 @@ function renderCart(){
 
           ${
             image
-              ? `<img src="${image}" alt="${escapeHTML(item.name)}">`
+              ? `<img src="${image}" alt="${escapeHTML(displayName(item.name))}">`
               : `<div
                   class="chip-art"
                   style="width:48px;height:48px;transform:scale(.7) rotate(-12deg)">
@@ -2753,7 +2774,7 @@ function renderCart(){
 
         <div>
 
-          <h3>${escapeHTML(item.name)}</h3>
+          <h3>${escapeHTML(displayName(item.name))}</h3>
 
           <div class="cart-item-price">
             ₹${item.price} / ${(PRODUCTS[item.name]||{}).pack||""}
@@ -2896,7 +2917,7 @@ function renderCheckout(){
       <div class="checkout-summary-item">
         <div>
           <div class="checkout-summary-item-name">
-            ${escapeHTML(item.name)}
+            ${escapeHTML(displayName(item.name))}
           </div>
           <div class="checkout-summary-item-details">
             ${escapeHTML(item.quantity)} × ${escapeHTML((PRODUCTS[item.name]||{}).pack||"")} × ₹${escapeHTML(item.price)}
@@ -3302,6 +3323,30 @@ renderCart();
     take();
     return r;
   };
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('[data-gallery]').forEach(function(g){
+    var track = g.querySelector('.g-track'), imgs = track.children, dots = g.querySelector('.g-dots');
+    if (imgs.length < 2) { g.querySelectorAll('.g-nav').forEach(function(b){ b.remove(); }); return; }
+    for (var i = 0; i < imgs.length; i++) {
+      (function(i){
+        var d = document.createElement('button');
+        d.type = 'button'; d.setAttribute('aria-label', 'Photo ' + (i + 1));
+        d.addEventListener('click', function(){ track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); });
+        dots.appendChild(d);
+      })(i);
+    }
+    function sync(){
+      var idx = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+      Array.prototype.forEach.call(dots.children, function(d, k){ d.className = k === idx ? 'on' : ''; });
+    }
+    track.addEventListener('scroll', function(){ window.requestAnimationFrame(sync); }, { passive: true });
+    g.querySelector('.g-prev').addEventListener('click', function(){ track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }); });
+    g.querySelector('.g-next').addEventListener('click', function(){ track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }); });
+    sync();
+  });
 })();
 </script>
 </body>
