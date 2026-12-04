@@ -1989,6 +1989,26 @@ footer h3,footer h4,footer strong{font-weight:600}
   .checkout-summary{margin:10px 0 0 !important;top:0 !important}
 }
 </style>
+<style>
+/* curved cart on every screen size */
+.cart-drawer{border-radius:18px 0 0 18px !important;overflow:hidden}
+/* phones: two products side by side */
+@media(max-width:700px){
+  .product-grid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:24px 12px !important}
+  .product-grid .card .card-body{padding:10px 0 0 !important}
+  .product-grid .card h3{font-size:.88rem !important;line-height:1.3;margin-bottom:4px}
+  .product-grid .card .product-bottom strong.product-price{margin-bottom:10px;flex-wrap:wrap !important}
+  .product-grid .card .product-bottom strong.product-price .price-value{font-size:.86rem !important}
+  .product-grid .card .product-bottom strong.product-price span:not(.price-value){font-size:.72rem !important}
+  .product-grid .card .product-quantity{height:38px !important}
+  .product-grid .card .product-quantity button{width:36px !important;min-width:36px !important;height:34px !important;min-height:34px !important;font-size:1.05rem !important}
+  .product-grid .card[data-q="0"] .product-quantity button:last-child::after{font-size:.82rem}
+  .product-grid .card .product-quantity span:not(.plus-one):not(.minus-one){font-size:.85rem !important}
+  .product-grid .card .photo-soon{min-height:0 !important;aspect-ratio:1/1;padding:10px !important;gap:8px !important;font-size:.5rem !important;letter-spacing:.08em !important}
+  .product-grid .card .photo-soon img{width:34px !important;height:auto !important}
+  .product-grid .card .g-dots{bottom:6px}
+}
+</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
