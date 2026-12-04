@@ -1644,6 +1644,20 @@ nav{font-weight:600;font-size:.93rem;gap:26px}
 .hero-image{aspect-ratio:auto !important;max-width:none !important;height:min(560px,64vh);display:flex !important;justify-content:center;align-items:center}
 .hero-image img{width:auto !important;height:100% !important;max-width:100%;object-fit:contain !important}
 @media(max-width:900px){.hero-image{height:340px;aspect-ratio:auto !important}}
+/* bigger logo + hero image */
+.brand-logo{height:66px !important}
+.nav{height:92px !important}
+@media(min-width:901px){.hero .hero-grid{grid-template-columns:1fr 1fr !important}}
+.hero-image{height:min(740px,calc(100vh - 230px)) !important;min-height:420px}
+@media(max-width:900px){.brand-logo{height:54px !important}.nav{height:78px !important}.hero-image{height:430px !important}}
+/* smaller menu + cart controls */
+.nav-actions .cart-button,.cart-button{height:40px !important;min-width:50px !important;padding:6px 11px !important}
+.cart-button svg{width:19px !important;height:19px !important}
+#cart-count{min-width:20px !important;height:20px !important;font-size:.7rem !important}
+.nav-actions .menu{height:40px !important;padding:6px 13px !important;font-size:.85rem !important}
+nav{font-size:.85rem !important;gap:22px !important}
+.nav-cta{padding:7px 15px !important;font-size:.85rem !important}
+@media(max-width:900px){.nav-actions .menu,.nav-actions .cart-button{height:40px !important}}
 </style>
 </head>
 <body>
