@@ -2009,6 +2009,23 @@ footer h3,footer h4,footer strong{font-weight:600}
   .product-grid .card .g-dots{bottom:6px}
 }
 </style>
+<script>
+/* always start at the top on reload */
+(function(){
+  try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
+  function top(){
+    var h = document.documentElement, old = h.style.scrollBehavior;
+    h.style.scrollBehavior = 'auto'; window.scrollTo(0,0); h.style.scrollBehavior = old;
+  }
+  try{
+    var nav = performance.getEntriesByType('navigation')[0];
+    var reload = nav && nav.type === 'reload';
+    if (reload && location.hash) history.replaceState(null,'',location.pathname+location.search);
+  }catch(e){}
+  window.addEventListener('pageshow', function(e){ var n; try{ n = performance.getEntriesByType('navigation')[0]; }catch(x){} if (e.persisted || (n && n.type === 'reload')) top(); });
+  window.addEventListener('load', function(){ var n; try{ n = performance.getEntriesByType('navigation')[0]; }catch(x){} if (n && n.type === 'reload') { top(); setTimeout(top,60); } });
+})();
+</script>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
