@@ -1705,7 +1705,7 @@ gtag('config', 'G-BY62BQ5RY7');
 .gallery{position:relative;width:100%;height:100%;background:#fff}
 .g-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .g-track::-webkit-scrollbar{display:none}
-.g-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+
 .g-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#000;font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .g-prev{left:8px}.g-next{right:8px}
 @media(hover:hover) and (pointer:fine){.gallery:hover .g-nav{display:block}}
@@ -1718,6 +1718,10 @@ gtag('config', 'G-BY62BQ5RY7');
 .gallery .g-soon .photo-soon{width:100%;height:100%;min-height:0}
 .gallery.empty .g-nav,.gallery.empty .g-dots{display:none !important}
 .gallery.single .g-nav,.gallery.single .g-dots{display:none !important}
+.g-slide{flex:0 0 100%;position:relative;height:100%;scroll-snap-align:center;overflow:hidden}
+.g-slide .photo-soon{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.g-track .g-slide > img{position:absolute;inset:0;flex:none;width:100%;height:100%;object-fit:cover;background:#fff;opacity:0;transition:opacity .25s}
+.g-track .g-slide > img.ok{opacity:1}
 </style>
 </head>
 <body>
@@ -2030,9 +2034,8 @@ gtag('config', 'G-BY62BQ5RY7');
   <!-- RICE CHAKULI (300G) -->
   <article class="card" data-product="Rice Chakuli (300g)">
     <div class="card-top">
-      <div class="gallery empty" data-gallery>
-        <div class="g-track"><img src="images/images/rice-chakuli-300g/1.webp" width="1200" height="1200" alt="Rice Chakuli 300g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"><img src="images/images/rice-chakuli-300g/2.webp" width="1200" height="1200" alt="Rice Chakuli 300g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"><img src="images/images/rice-chakuli-300g/3.webp" width="1200" height="1200" alt="Rice Chakuli 300g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div>
-        <div class="g-soon"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div></div>
+      <div class="gallery" data-gallery>
+        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/rice-chakuli-300g/1.webp" width="1200" height="1200" alt="Rice Chakuli 300g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/rice-chakuli-300g/2.webp" width="1200" height="1200" alt="Rice Chakuli 300g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/rice-chakuli-300g/3.webp" width="1200" height="1200" alt="Rice Chakuli 300g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div></div>
         <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
         <div class="g-dots"></div>
@@ -2060,9 +2063,8 @@ gtag('config', 'G-BY62BQ5RY7');
   <!-- MURUKU (200G) -->
   <article class="card" data-product="Muruku (200g)">
     <div class="card-top">
-      <div class="gallery empty" data-gallery>
-        <div class="g-track"><img src="images/images/muruku/1.webp" width="1200" height="1200" alt="Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"><img src="images/images/muruku/2.webp" width="1200" height="1200" alt="Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"><img src="images/images/muruku/3.webp" width="1200" height="1200" alt="Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div>
-        <div class="g-soon"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div></div>
+      <div class="gallery" data-gallery>
+        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/muruku/1.webp" width="1200" height="1200" alt="Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/muruku/2.webp" width="1200" height="1200" alt="Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/muruku/3.webp" width="1200" height="1200" alt="Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div></div>
         <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
         <div class="g-dots"></div>
@@ -2090,9 +2092,8 @@ gtag('config', 'G-BY62BQ5RY7');
   <!-- TOMATO MURUKU (200G) -->
   <article class="card" data-product="Tomato Muruku (200g)">
     <div class="card-top">
-      <div class="gallery empty" data-gallery>
-        <div class="g-track"><img src="images/images/tomato-muruku/1.webp" width="1200" height="1200" alt="Tomato Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"><img src="images/images/tomato-muruku/2.webp" width="1200" height="1200" alt="Tomato Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"><img src="images/images/tomato-muruku/3.webp" width="1200" height="1200" alt="Tomato Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div>
-        <div class="g-soon"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div></div>
+      <div class="gallery" data-gallery>
+        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/tomato-muruku/1.webp" width="1200" height="1200" alt="Tomato Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/tomato-muruku/2.webp" width="1200" height="1200" alt="Tomato Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/tomato-muruku/3.webp" width="1200" height="1200" alt="Tomato Muruku 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div></div>
         <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
         <div class="g-dots"></div>
@@ -2120,9 +2121,8 @@ gtag('config', 'G-BY62BQ5RY7');
   <!-- POTATO CHAKULI (200G) -->
   <article class="card" data-product="Potato Chakuli (200g)">
     <div class="card-top">
-      <div class="gallery empty" data-gallery>
-        <div class="g-track"><img src="images/images/potato-chakuli/1.webp" width="1200" height="1200" alt="Potato Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"><img src="images/images/potato-chakuli/2.webp" width="1200" height="1200" alt="Potato Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"><img src="images/images/potato-chakuli/3.webp" width="1200" height="1200" alt="Potato Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div>
-        <div class="g-soon"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div></div>
+      <div class="gallery" data-gallery>
+        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/potato-chakuli/1.webp" width="1200" height="1200" alt="Potato Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/potato-chakuli/2.webp" width="1200" height="1200" alt="Potato Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/potato-chakuli/3.webp" width="1200" height="1200" alt="Potato Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div></div>
         <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
         <div class="g-dots"></div>
@@ -2150,9 +2150,8 @@ gtag('config', 'G-BY62BQ5RY7');
   <!-- PALAK CHAKULI (200G) -->
   <article class="card" data-product="Palak Chakuli (200g)">
     <div class="card-top">
-      <div class="gallery empty" data-gallery>
-        <div class="g-track"><img src="images/images/palak-chakuli/1.webp" width="1200" height="1200" alt="Palak Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"><img src="images/images/palak-chakuli/2.webp" width="1200" height="1200" alt="Palak Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"><img src="images/images/palak-chakuli/3.webp" width="1200" height="1200" alt="Palak Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div>
-        <div class="g-soon"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div></div>
+      <div class="gallery" data-gallery>
+        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/palak-chakuli/1.webp" width="1200" height="1200" alt="Palak Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/palak-chakuli/2.webp" width="1200" height="1200" alt="Palak Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/palak-chakuli/3.webp" width="1200" height="1200" alt="Palak Chakuli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div></div>
         <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
         <div class="g-dots"></div>
@@ -2180,9 +2179,8 @@ gtag('config', 'G-BY62BQ5RY7');
   <!-- RICE CHAKULI (200G) -->
   <article class="card" data-product="Rice Chakuli (200g)">
     <div class="card-top">
-      <div class="gallery empty" data-gallery>
-        <div class="g-track"><img src="images/images/baby-chakli-200g/1.webp" width="1200" height="1200" alt="Baby Chakli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"><img src="images/images/baby-chakli-200g/2.webp" width="1200" height="1200" alt="Baby Chakli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"><img src="images/images/baby-chakli-200g/3.webp" width="1200" height="1200" alt="Baby Chakli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div>
-        <div class="g-soon"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div></div>
+      <div class="gallery" data-gallery>
+        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/baby-chakli-200g/1.webp" width="1200" height="1200" alt="Baby Chakli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/baby-chakli-200g/2.webp" width="1200" height="1200" alt="Baby Chakli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/baby-chakli-200g/3.webp" width="1200" height="1200" alt="Baby Chakli 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div></div>
         <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
         <div class="g-dots"></div>
@@ -2210,9 +2208,8 @@ gtag('config', 'G-BY62BQ5RY7');
   <!-- KODUBALLE (200G) -->
   <article class="card" data-product="Koduballe (200g)">
     <div class="card-top">
-      <div class="gallery empty" data-gallery>
-        <div class="g-track"><img src="images/images/koduballe/1.webp" width="1200" height="1200" alt="Koduballe 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"><img src="images/images/koduballe/2.webp" width="1200" height="1200" alt="Koduballe 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"><img src="images/images/koduballe/3.webp" width="1200" height="1200" alt="Koduballe 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div>
-        <div class="g-soon"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div></div>
+      <div class="gallery" data-gallery>
+        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/koduballe/1.webp" width="1200" height="1200" alt="Koduballe 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/koduballe/2.webp" width="1200" height="1200" alt="Koduballe 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/koduballe/3.webp" width="1200" height="1200" alt="Koduballe 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div></div>
         <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
         <div class="g-dots"></div>
@@ -2240,9 +2237,8 @@ gtag('config', 'G-BY62BQ5RY7');
   <!-- NIPPAT (200G) -->
   <article class="card" data-product="Nippat (200g)">
     <div class="card-top">
-      <div class="gallery empty" data-gallery>
-        <div class="g-track"><img src="images/images/nippat/1.webp" width="1200" height="1200" alt="Nippat 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"><img src="images/images/nippat/2.webp" width="1200" height="1200" alt="Nippat 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"><img src="images/images/nippat/3.webp" width="1200" height="1200" alt="Nippat 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div>
-        <div class="g-soon"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div></div>
+      <div class="gallery" data-gallery>
+        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/nippat/1.webp" width="1200" height="1200" alt="Nippat 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 1 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/nippat/2.webp" width="1200" height="1200" alt="Nippat 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 2 of 3)" loading="lazy" decoding="async"></div><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/nippat/3.webp" width="1200" height="1200" alt="Nippat 200g pack by Ashwini's Snack Party, a crunchy South Indian snack (photo 3 of 3)" loading="lazy" decoding="async"></div></div>
         <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
         <div class="g-dots"></div>
@@ -3378,38 +3374,27 @@ renderCart();
 (function(){
   document.querySelectorAll('[data-gallery]').forEach(function(g){
     var track = g.querySelector('.g-track'), dots = g.querySelector('.g-dots');
-    function ok(img){ return img.complete && img.naturalWidth > 0; }
-    function refresh(){
-      var imgs = Array.prototype.slice.call(track.querySelectorAll('img')).filter(function(i){ return ok(i); });
-      g.classList.toggle('empty', imgs.length === 0);
-      g.classList.toggle('single', imgs.length < 2);
-      var shown = imgs.length;
-      if (dots.children.length !== shown) {
-        dots.innerHTML = '';
-        for (var k = 0; k < shown; k++) {
-          (function(k){
-            var d = document.createElement('button');
-            d.type = 'button'; d.setAttribute('aria-label', 'Photo ' + (k + 1));
-            d.addEventListener('click', function(){ track.scrollTo({ left: k * track.clientWidth, behavior: 'smooth' }); });
-            dots.appendChild(d);
-          })(k);
-        }
-      }
-      sync();
-    }
+    var slides = track.querySelectorAll('.g-slide');
+    Array.prototype.forEach.call(slides, function(sl, k){
+      var d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Photo ' + (k + 1));
+      d.addEventListener('click', function(){ track.scrollTo({ left: k * track.clientWidth, behavior: 'smooth' }); });
+      dots.appendChild(d);
+      var img = sl.querySelector('img[src^="images/"]');
+      if (!img) return;
+      function good(){ img.classList.add('ok'); }
+      img.addEventListener('load', good);
+      img.addEventListener('error', function(){ img.remove(); });
+      if (img.complete) { if (img.naturalWidth > 0) good(); else if (img.currentSrc) img.remove(); }
+    });
     function sync(){
       var idx = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
       Array.prototype.forEach.call(dots.children, function(d, k){ d.className = k === idx ? 'on' : ''; });
     }
-    Array.prototype.forEach.call(track.querySelectorAll('img'), function(img){
-      img.addEventListener('load', refresh);
-      img.addEventListener('error', function(){ img.remove(); refresh(); });
-      if (img.complete && img.naturalWidth === 0 && img.currentSrc) { img.remove(); }
-    });
     track.addEventListener('scroll', function(){ window.requestAnimationFrame(sync); }, { passive: true });
     g.querySelector('.g-prev').addEventListener('click', function(){ track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }); });
     g.querySelector('.g-next').addEventListener('click', function(){ track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }); });
-    refresh();
+    sync();
   });
 })();
 </script>
