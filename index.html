@@ -1882,6 +1882,113 @@ gtag('config', 'G-BY62BQ5RY7');
 .product-grid .card .product-quantity .plus-one{background:#fdd204 !important;color:#000 !important;border:0 !important;animation:chipUp 1s ease-out forwards !important}
 .product-grid .card .product-quantity .minus-one{background:#fff !important;color:#333 !important;border:1px solid #ccc !important;animation:chipDown 1s ease-out forwards !important}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Typography v2: Figtree, sentence-case headings, lighter weights (reference: Tata Simply Better) ===== */
+:root{--ff:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body,button,input,select,textarea,.cart-drawer,.product-grid .card{font-family:var(--ff) !important}
+body{color:#2b2b2b;font-size:16px;line-height:1.55}
+h2{font-size:clamp(1.8rem,3.2vw,2.5rem) !important;line-height:1.2 !important;letter-spacing:-.01em !important;text-transform:none !important;font-weight:700 !important;color:#1a1a1a}
+h3{font-weight:600}
+.kicker,.hl-title,.contact-row small{font-weight:600 !important;letter-spacing:.1em !important;font-size:.78rem !important;color:#555}
+label{text-transform:none !important;letter-spacing:0 !important;font-weight:500 !important;font-size:.82rem !important;color:#555}
+nav,nav a{font-weight:500 !important;font-size:.96rem !important}
+.announcement{font-weight:600 !important;letter-spacing:.06em !important;font-size:.78rem !important}
+.about-box .big{font-weight:800 !important;letter-spacing:-.03em !important;line-height:1 !important}
+p{color:#444}
+footer{font-weight:400}
+footer h3,footer h4,footer strong{font-weight:600}
+/* cart + suggestions */
+.cart-header h2{font-size:.82rem !important;font-weight:700 !important;text-transform:uppercase !important;letter-spacing:.04em !important}
+.cart-suggest h4{font-weight:600}
+.cs-row{gap:12px}
+.cs-card{flex:0 0 calc(50% - 6px) !important;display:flex !important;flex-direction:column;gap:8px}
+.cs-thumb{width:100% !important;height:auto !important;aspect-ratio:1/1;border-radius:10px}
+.cs-name{white-space:normal !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;line-height:1.3}
+.cs-price{margin:0 0 6px !important}
+.cs-thumb img.thumb-fallback{padding:26% !important}
+/* ===== Checkout v2: centred modal, underline fields (reference: Shopflo checkout) ===== */
+.checkout-screen{background:rgba(0,0,0,.55) !important;overflow:hidden !important}
+.checkout-screen.open{display:flex !important;align-items:center;justify-content:center}
+.checkout-container{width:min(440px,calc(100% - 24px)) !important;max-height:94vh;overflow-y:auto;margin:0 !important;padding:0 !important;background:#fff;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.checkout-header{position:sticky;top:0;z-index:3;background:#fff;display:flex !important;align-items:center;gap:12px;margin:0 !important;padding:14px 18px}
+.checkout-header h2{font-size:1rem !important;font-weight:600 !important;margin:0 !important}
+.back-button{border:0 !important;background:#f2f2f2 !important;color:#222 !important;width:34px;height:34px;padding:0 !important;border-radius:50% !important;font-size:1.1rem;font-weight:500 !important;line-height:1}
+.back-button:hover{background:#e6e6e6 !important;color:#000 !important}
+.co-strip{background:#000;color:#fff;text-align:center;font-size:.78rem;font-weight:600;padding:7px 10px;position:sticky;top:62px;z-index:2}
+.checkout-grid{display:flex !important;flex-direction:column;align-items:stretch !important;gap:0 !important}
+.cs-info{width:100%}
+.cs-add{width:100% !important}
+.checkout-summary{order:-1;position:static !important;background:#f5f5f5 !important;border-radius:14px !important;margin:16px 18px 4px;padding:14px 16px !important}
+.checkout-summary .kicker{display:none}
+.checkout-summary h2{font-size:.95rem !important;font-weight:600 !important;margin:0 0 4px !important}
+.checkout-summary-item{padding:10px 0 !important;border-bottom:1px solid #e4e4e4 !important}
+.checkout-summary-item-name{font-weight:500 !important;font-size:.88rem}
+.checkout-summary-item-details{font-size:.76rem !important;color:#777 !important}
+.checkout-summary-item-price{font-weight:600 !important;font-size:.9rem}
+.checkout-summary-total{margin-top:10px !important;padding-top:10px !important;border-top:0 !important;font-size:.95rem !important;font-weight:500}
+.checkout-summary-total strong{font-size:1.15rem !important;font-weight:700}
+.shipping-note{margin-top:10px !important;padding:0 !important;background:none !important;font-size:.74rem !important;color:#777}
+.checkout-form{border:0 !important;border-radius:0 !important;padding:6px 18px 22px !important}
+.checkout-form .kicker{display:none}
+.checkout-form h2{font-size:1rem !important;font-weight:600 !important;margin:12px 0 4px !important}
+.checkout-field{margin-bottom:0 !important;padding:12px 0 0}
+.checkout-field label{display:block;margin-bottom:2px !important;font-size:.72rem !important;color:#888 !important}
+.checkout-field input,.checkout-field textarea,.checkout-field select{border:0 !important;border-bottom:1px solid #dcdcdc !important;border-radius:0 !important;padding:4px 0 10px !important;font-size:.95rem !important;color:#1a1a1a;background:transparent !important;box-shadow:none !important}
+.checkout-field textarea{min-height:56px !important;resize:none}
+.checkout-field input::placeholder,.checkout-field textarea::placeholder{color:#b5b5b5}
+.checkout-field input:focus,.checkout-field textarea:focus,.checkout-field select:focus{border-bottom-color:#000 !important;box-shadow:none !important}
+.checkout-two{gap:16px !important}
+.delivery-estimate{border:0 !important;background:#f5f5f5 !important;border-radius:12px !important;margin:18px 0 14px !important;padding:12px 14px !important}
+.delivery-estimate-icon{background:#fff !important;width:34px;height:34px}
+.delivery-estimate-content strong{font-weight:600 !important;font-size:.85rem !important}
+.checkout-pay-button{background:#fdd204 !important;color:#fff !important;text-shadow:0 1px 2px rgba(0,0,0,.25);border:0 !important;border-radius:10px !important;padding:15px !important;font-size:.98rem !important;font-weight:600 !important}
+.checkout-pay-button:hover{background:#000 !important;color:#fdd204 !important;text-shadow:none}
+@media(max-width:560px){
+  .checkout-screen.open{align-items:flex-end}
+  .checkout-container{width:100% !important;max-height:96dvh;border-radius:22px 22px 0 0}
+  .checkout-two{grid-template-columns:1fr 1fr !important}
+}
+</style>
+<style>
+/* Why Ashwini's band keeps original look; heading font */
+.band h2,.band .kicker,.band,.band *{font-family:Arial,Helvetica,sans-serif !important}
+.band h2{font-size:clamp(2.5rem,5vw,4.7rem) !important;line-height:.9 !important;letter-spacing:-.06em !important;text-transform:uppercase !important;font-weight:700 !important;color:inherit !important}
+.band-logo{height:72px;width:auto;display:block;margin-bottom:18px;border-radius:14px;box-shadow:0 0 0 2px #fdd204}
+/* Pick your crunch: same style as hero heading */
+.products .section-head h2{font-size:clamp(2.1rem,3.6vw,3.7rem) !important;line-height:1.06 !important;letter-spacing:-.03em !important;text-transform:none !important;font-weight:800 !important;color:#0a0a0a !important}
+.products .section-head h2 .hl{display:block;width:fit-content;background:linear-gradient(transparent 62%,#fdd204 62%)}
+/* checkout: details left, summary right on desktop */
+@media(min-width:801px){
+  .checkout-container{width:min(1000px,calc(100% - 48px)) !important}
+  .checkout-grid{display:grid !important;grid-template-columns:1.25fr .75fr;align-items:start !important;gap:0 24px !important;padding:0 24px 24px}
+  .checkout-form{order:1;padding:6px 0 0 !important}
+  .checkout-summary{order:2 !important;margin:16px 0 0 !important;position:sticky !important;top:116px}
+}
+</style>
+<style>
+.checkout-container{display:flex !important;flex-direction:column;overflow:hidden !important;border-radius:22px !important}
+.checkout-header,.co-strip{position:static !important;flex:0 0 auto}
+.checkout-grid{flex:1 1 auto;min-height:0;overflow-y:auto}
+@media(min-width:801px){
+  .checkout-container{width:min(940px,calc(100% - 48px)) !important;max-height:92vh}
+  .checkout-grid{padding:4px 22px 20px !important;gap:0 22px !important;grid-template-columns:1.5fr .7fr !important}
+  .checkout-form{padding:0 !important}
+  .checkout-form h2{margin:8px 0 0 !important;font-size:.95rem !important}
+  .checkout-form form{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .checkout-form .checkout-two{display:contents}
+  .checkout-form .checkout-field{padding-top:8px}
+  .checkout-form .checkout-field:has(textarea),.checkout-form .delivery-estimate,.checkout-form .checkout-pay-button{grid-column:1 / -1}
+  .checkout-field input,.checkout-field textarea,.checkout-field select{padding:3px 0 7px !important;font-size:.92rem !important}
+  .checkout-field textarea{min-height:34px !important;height:34px;overflow:hidden}
+  .delivery-estimate{margin:12px 0 8px !important;padding:8px 12px !important}
+  .delivery-estimate-icon{width:28px !important;height:28px !important;font-size:.9rem !important}
+  .checkout-pay-button{margin-top:4px !important;padding:13px !important}
+  .checkout-summary{margin:10px 0 0 !important;top:0 !important}
+}
+</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
@@ -1974,9 +2081,10 @@ gtag('config', 'G-BY62BQ5RY7');
   <div class="checkout-container">
 
     <div class="checkout-header">
-      <button class="back-button" id="checkout-back-button" type="button">← Back to Cart</button>
+      <button class="back-button" id="checkout-back-button" type="button" aria-label="Back to cart">←</button>
       <h2>Checkout</h2>
     </div>
+    <div class="co-strip">Free shipping above ₹499</div>
 
     <div class="checkout-grid">
 
@@ -2170,7 +2278,7 @@ gtag('config', 'G-BY62BQ5RY7');
 
     <section class="products" id="products">
       <div class="container">
-        <div class="section-head"><div><div class="kicker">Our speciality</div><h2>Pick your<br>crunch.</h2></div></div>
+        <div class="section-head"><div><h2>Pick your<br><span class="hl">crunch.</span></h2></div></div>
        <!-- <div class="product-grid">
           <article class="card"><div class="card-top"><img src="rice-chakuli.jpg" alt="Rice Chakuli"></div><div class="card-body"><h3>Rice Chakuli</h3><p>Light, crisp &amp; seriously snackable.</p><div class="arrow">↗</div></div></article>
           <article class="card"><div class="card-top"><img src="jackfruit-chips.jpg" alt="Jackfruit Chips"></div><div class="card-body"><h3>Jackfruit Chips</h3><p>Golden, crispy &amp; naturally delicious.</p><div class="arrow">↗</div></div></article>
@@ -2431,7 +2539,7 @@ gtag('config', 'G-BY62BQ5RY7');
 
     <section class="band" id="quality">
       <div class="container band-grid">
-        <div><div class="kicker">Why Ashwini's</div><h2>Good snacks.<br>No fuss.</h2></div>
+        <div><picture><source srcset="brand-logo.webp?v=2" type="image/webp"><img class="band-logo" src="brand-logo.png?v=2" width="405" height="248" alt="Ashwini's Snack Party" loading="lazy"></picture><h2>Good snacks.<br>No fuss.</h2></div>
         <div><p>We care about the things that matter in a great snack: consistent crunch, enjoyable flavour and careful preparation.</p>
           <div class="quality-grid"><div class="quality"><strong>Freshly made</strong><span>Built around flavour and crunch.</span></div><div class="quality"><strong>Quality first</strong><span>Careful ingredients and processes.</span></div><div class="quality"><strong>Made to share</strong><span>Perfect for homes, shops &amp; parties.</span></div></div>
         </div>
@@ -2440,7 +2548,7 @@ gtag('config', 'G-BY62BQ5RY7');
 
     <section class="about" id="about">
       <div class="container about-grid">
-        <div class="about-box"><div class="kicker">The brand</div><div class="big">Snack<br>Happy.</div></div>
+        <div class="about-box"><div class="big">Snack<br>Happy.</div></div>
         <div class="about-copy"><div class="kicker">About us</div><h2>Crunchy South Indian snacks, made to be shared.</h2><p>Ashwini's Snack Party is all about the snacks that make a house feel like home: crisp rice chakuli, muruku, koduballe and nippat, the kind you reach for with a cup of tea and pass around the table.</p><p>Every batch is made with care and every pack is closed with one idea in mind: that first satisfying crunch. Order online and we deliver across India.</p></div>
       </div>
     </section>
