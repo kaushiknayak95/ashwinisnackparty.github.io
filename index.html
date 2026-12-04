@@ -2068,6 +2068,13 @@ footer h3,footer h4,footer strong{font-weight:600}
 .site-footer .ft a.shop-btn{display:inline-block;background:#FDD204;color:#000;font-weight:700;font-size:.92rem;padding:11px 20px;border-radius:999px;margin:0}
 .site-footer .ft a.shop-btn:hover{background:#fff;color:#000}
 </style>
+<style>
+/* order summary: item list scrolls, total stays in view */
+#checkout-summary-items{max-height:300px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#cfcfcf transparent}
+#checkout-summary-items::-webkit-scrollbar{width:5px}
+#checkout-summary-items::-webkit-scrollbar-thumb{background:#cfcfcf;border-radius:99px}
+@media(max-width:800px){#checkout-summary-items{max-height:210px}}
+</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
