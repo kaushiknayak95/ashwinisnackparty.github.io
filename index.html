@@ -10,14 +10,14 @@
   
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Order crunchy, freshly made snacks online: rice chakuli, muruku, tomato muruku, potato chakuli, palak chakuli, koduballe and nippat. Freshly made. Free shipping above ₹499.">
+  <meta name="description" content="Order crunchy South Indian snacks online: rice chakuli, muruku, koduballe, nippat and more. Deliciously unique. Free shipping above ₹499.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#FDD204">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ashwini's Snack Party">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="Ashwini's Snack Party – Crunch. Munch. Repeat.">
-  <meta property="og:description" content="Crunchy, freshly made snacks – rice chakuli, muruku, potato chakuli, palak chakuli, koduballe and nippat. Free shipping above ₹499.">
+  <meta property="og:description" content="Crunchy South Indian snacks, deliciously unique – rice chakuli, muruku, koduballe, nippat and more. Free shipping above ₹499.">
   <meta property="og:url" content="https://ashwinisnackparty.com/">
   <meta property="og:image" content="https://ashwinisnackparty.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Ashwini's Snack Party logo">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ashwini's Snack Party – Crunch. Munch. Repeat.">
-  <meta name="twitter:description" content="Crunchy, freshly made snacks – rice chakuli, muruku, potato chakuli, palak chakuli, koduballe and nippat. Free shipping above ₹499.">
+  <meta name="twitter:description" content="Crunchy South Indian snacks, deliciously unique – rice chakuli, muruku, koduballe, nippat and more. Free shipping above ₹499.">
   <meta name="twitter:image" content="https://ashwinisnackparty.com/og-image.jpg">
   <title>Ashwini's Snack Party – Chakuli, Muruku, Koduballe &amp; Nippat</title>
  <meta name="google-site-verification" content="NjvBoyBBRE1MD6qrsU2FyQ5xGMgKo43pIJxCE67Ri24" />
@@ -1966,7 +1966,7 @@ nav{font-size:.85rem !important;gap:22px !important}
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-text">
-          <h1>Crunchy snacks, <span class="hl">deliciously unique.</span></h1>
+          <h1>Crunchy Snacks, <span class="hl">Deliciously Unique.</span></h1>
           
           <div class="buttons"><a class="btn btn-black" href="#products">Shop snacks</a></div>
         </div>
@@ -2209,6 +2209,7 @@ nav{font-size:.85rem !important;gap:22px !important}
         <div class="contact-info"><div class="kicker">Let's talk snacks</div><h2>Bring the party to your store.</h2><div class="contact-row"><small>WhatsApp</small><a href="https://wa.me/917019259405">+91 7019259405</a></div><div class="contact-row"><small>Email</small><a href="mailto:hello@ashwinisnackparty.com">hello@ashwinisnackparty.com</a></div><div class="contact-row"><small>Location</small><span>Udupi, Karnataka, India</span></div><div class="contact-row"><small>Instagram</small><a href="https://www.instagram.com/ashwinisnackparty/" target="_blank">@ashwinisnackparty</a></div></div>
         <div><div class="kicker">Enquiry</div><h2>Say hello.</h2>
 <form action="https://formspree.io/f/mgavjwqq" method="POST">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
   <div>
     <label for="name">Name</label>
@@ -2306,9 +2307,14 @@ const PRODUCTS = {
 };
 
 
-let cart = JSON.parse(
-  localStorage.getItem('ashwiniCart')
-) || [];
+let cart = [];
+try {
+  cart = JSON.parse(localStorage.getItem('ashwiniCart')) || [];
+  if (!Array.isArray(cart)) cart = [];
+} catch (e) {
+  cart = [];
+  try { localStorage.removeItem('ashwiniCart'); } catch (e2) {}
+}
 
 
 /*
