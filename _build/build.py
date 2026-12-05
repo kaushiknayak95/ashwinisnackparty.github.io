@@ -399,6 +399,18 @@ def page_html(p, products, cfg):
 {assets.GA}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{assets.CSS}{assets.PCSS}</style>
+<script>
+/* always start at the top on reload */
+(function(){{
+  try{{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }}catch(e){{}}
+  function top(){{
+    var h = document.documentElement, old = h.style.scrollBehavior;
+    h.style.scrollBehavior = 'auto'; window.scrollTo(0,0); h.style.scrollBehavior = old;
+  }}
+  window.addEventListener('pageshow', function(e){{ var n; try{{ n = performance.getEntriesByType('navigation')[0]; }}catch(x){{}} if (e.persisted || (n && n.type === 'reload')) top(); }});
+  window.addEventListener('load', function(){{ var n; try{{ n = performance.getEntriesByType('navigation')[0]; }}catch(x){{}} if (n && n.type === 'reload') {{ top(); setTimeout(top,60); }} }});
+}})();
+</script>
 </head>
 <body>
 {assets.HEADER}
