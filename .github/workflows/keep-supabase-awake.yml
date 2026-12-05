@@ -2,8 +2,8 @@ name: Keep Supabase awake
 
 on:
   schedule:
-    - cron: '17 3 */3 * *'   # every 3 days
-  workflow_dispatch:         # lets you run it by hand from the Actions tab
+    - cron: '17 3 */3 * *'
+  workflow_dispatch:
 
 jobs:
   ping:
@@ -18,10 +18,8 @@ jobs:
             echo "A secret is missing (SUPABASE_URL or SUPABASE_ANON_KEY)."
             exit 1
           fi
-          # 1) is the key accepted at all? (information only)
           kc=$(curl -s -o /dev/null -w "%{http_code}" "$SUPABASE_URL/auth/v1/settings" -H "apikey: $SUPABASE_ANON_KEY")
           echo "Key check answered: $kc  (200 = key accepted)"
-          # 2) call the small keepalive function that reads the database
           if [ "${SUPABASE_ANON_KEY#sb_}" != "$SUPABASE_ANON_KEY" ]; then
             code=$(curl -s -o /tmp/body.txt -w "%{http_code}" -X POST \
               "$SUPABASE_URL/rest/v1/rpc/keepalive" \
