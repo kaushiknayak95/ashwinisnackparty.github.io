@@ -78,5 +78,5 @@ Description: Nippat (also called nippattu or thattai) is a flat, crisp, spiced d
 Name: Sev
 Size: 200g
 Price: 85
-Page name: sev
+Page name: sev-200g
 Description: Sev is a crunchy, savory South Asian snack made of thin, noodle-like strands of spiced chickpea flour (besan) dough that are pressed through a perforated mold and deep-fried until crisp.
