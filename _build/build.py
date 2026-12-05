@@ -238,25 +238,7 @@ def product_ld(p):
     }
 
 
-def blog_home(posts):
-    if not posts:
-        return ''
-    cards = ''
-    for p in posts[:3]:
-        im = (f'<img src="/images/blog/{E(p["photo"])}" width="600" height="375" alt="{E(p["photo_alt"])}" loading="lazy">'
-              if p['photo'] else '<img class="bm" src="/brand-mark.webp" width="56" height="74" alt="" loading="lazy">')
-        cards += (f'<a class="bc" href="/blog/{p["slug"]}.html"><div class="bi">{im}</div><div class="bt">'
-                  f'<small>{nice_date(p["date"])} · {p["mins"]} min read</small><h3>{E(p["title"])}</h3>'
-                  f'<p>{E(p["summary"])}</p></div></a>')
-    return ('<style>' + assets.BLOGCSS + '.bloghome{background:#fff;padding:72px 0}.bloghome h2{margin:0 0 26px}'
-            '.bc h3{margin:0;font-size:1.18rem;line-height:1.3;font-weight:800;color:#000}'
-            '.bloghome .allposts{display:inline-block;margin-top:26px;font-weight:800;color:#000}</style>'
-            '<section class="bloghome" id="blog"><div class="container"><div class="kicker">From the blog</div>'
-            '<h2>Snack stories &amp; <span class="hl-bar">tips.</span></h2>'
-            f'<div class="bgrid">{cards}</div><a class="allposts" href="/blog/">Read all posts →</a></div></section>')
-
-
-def build_index(products, posts=()):
+def build_index(products):
     t = open(os.path.join(HERE, 'index.template.html'), encoding='utf-8').read()
     prod_js = '{\n' + ',\n'.join(
         f'  {js(p["key"])}: {{ price: {p["price"]}, weight: {p["weight"]}, pack: {js(p["size"])} }}' for p in products) + '\n}'
@@ -265,7 +247,6 @@ def build_index(products, posts=()):
         f'  {js(p["key"])}: {js("/" + p["photos"][0]) if p["photos"] else js("")}' for p in products) + '\n}'
     t = t.replace('{{GEN_PRODUCTS_JS}}', prod_js).replace('{{GEN_SLUGS_JS}}', slugs_js)
     t = t.replace('{{GEN_THUMBS_JS}}', thumbs_js)
-    t = t.replace('{{GEN_BLOG_HOME}}', blog_home(list(posts)))
     t = t.replace('{{GEN_ANIM}}', '<style>' + assets.ANIM_CSS + '</style>' + assets.ANIM_JS)
     t = t.replace('{{GEN_CARDS}}', '\n'.join(card_html(p) for p in products))
     # structured data: keep the business entries, replace the product entries
@@ -739,7 +720,7 @@ def main():
     cfg = load_settings()
     products = load_products()
     posts = load_posts()
-    build_index(products, posts)
+    build_index(products)
     # remove old product pages that no longer exist, then write the current ones
     pdir = os.path.join(ROOT, 'products')
     os.makedirs(pdir, exist_ok=True)
