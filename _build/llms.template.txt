@@ -19,6 +19,9 @@ Ashwini's Snack Party sells traditional South Indian savoury snacks online: {{PR
 - Email: hello@ashwinisnackparty.com
 - Instagram: https://www.instagram.com/ashwinisnackparty/
 
+## Blog
+{{BLOG_LINES}}
+
 ## Pages
 - Home and shop: https://ashwinisnackparty.com/
 - Privacy: https://ashwinisnackparty.com/privacy.html

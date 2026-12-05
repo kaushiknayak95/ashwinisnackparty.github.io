@@ -453,12 +453,14 @@ def write(path, text):
         f.write(text)
 
 
-def build_sitemap(products):
+def build_sitemap(products, posts=()):
     imgs = ''.join(
         f'    <image:image><image:loc>{SITE}/{p["photos"][0]}</image:loc><image:title>{E(p["name"])} {E(p["size"])}</image:title></image:image>\n'
         for p in products[:20] if p['photos'])
     urls = ''.join(f'  <url><loc>{SITE}/products/{p["slug"]}.html</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>\n'
                    for p in products)
+    blog_urls = f'  <url><loc>{SITE}/blog/</loc><lastmod>{(posts[0]["date"] if posts else TODAY)}</lastmod><priority>0.6</priority></url>\n' + ''.join(
+        f'  <url><loc>{SITE}/blog/{q["slug"]}.html</loc><lastmod>{q["date"]}</lastmod><priority>0.6</priority></url>\n' for q in posts)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
@@ -467,7 +469,7 @@ def build_sitemap(products):
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
 {imgs}  </url>
-{urls}  <url><loc>{SITE}/shipping.html</loc><lastmod>2026-12-03</lastmod><priority>0.4</priority></url>
+{urls}{blog_urls}  <url><loc>{SITE}/shipping.html</loc><lastmod>2026-12-03</lastmod><priority>0.4</priority></url>
   <url><loc>{SITE}/refund.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
   <url><loc>{SITE}/privacy.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
   <url><loc>{SITE}/terms.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
@@ -475,17 +477,249 @@ def build_sitemap(products):
 '''
 
 
-def build_llms(products):
+def build_llms(products, posts=()):
     t = open(os.path.join(HERE, 'llms.template.txt'), encoding='utf-8').read()
     names = ', '.join(p['name'].lower() for p in dict((p['name'], p) for p in products).values())
     lines = '\n'.join(f"- {p['name']}, {p['size']}: ₹{p['price']}" + (' (sold out)' if p['sold_out'] else '')
                       for p in products)
-    return t.replace('{{PRODUCT_NAMES}}', names).replace('{{PRODUCT_LINES}}', lines)
+    blog = '\n'.join(f"- {q['title']}: {SITE}/blog/{q['slug']}.html" for q in posts) or '- (no posts yet)'
+    return t.replace('{{PRODUCT_NAMES}}', names).replace('{{PRODUCT_LINES}}', lines).replace('{{BLOG_LINES}}', blog)
+
+
+# ---------------------------------------------------------------- blog
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+          'September', 'October', 'November', 'December']
+BLOG_LABELS = {'title', 'date', 'summary', 'photo', 'photo alt', 'draft'}
+
+
+def nice_date(iso):
+    y, m, d = iso.split('-')
+    return f'{int(d)} {MONTHS[int(m) - 1]} {y}'
+
+
+def inline_md(text):
+    t = E(text)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+
+    def link(m):
+        url = m.group(2)
+        rel = ' rel="noopener"' if url.startswith('http') else ''
+        return f'<a href="{url}"{rel}>{m.group(1)}</a>'
+    return re.sub(r'\[([^\]]+)\]\(((?:https?://|/|#|mailto:)[^)\s]*)\)', link, t)
+
+
+def render_body(lines):
+    out, para, items, kind = [], [], [], None
+
+    def flush_para():
+        nonlocal para
+        if para:
+            out.append('<p>' + inline_md(' '.join(para)) + '</p>')
+            para = []
+
+    def flush_list():
+        nonlocal items, kind
+        if items:
+            out.append(f'<{kind}>' + ''.join(f'<li>{inline_md(i)}</li>' for i in items) + f'</{kind}>')
+            items, kind = [], None
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            flush_para(); flush_list(); continue
+        m_ul = re.match(r'^[-*]\s+(.*)$', line)
+        m_ol = re.match(r'^\d+[.)]\s+(.*)$', line)
+        if line.startswith('### '):
+            flush_para(); flush_list(); out.append('<h3>' + inline_md(line[4:]) + '</h3>')
+        elif line.startswith('## '):
+            flush_para(); flush_list(); out.append('<h2>' + inline_md(line[3:]) + '</h2>')
+        elif m_ul or m_ol:
+            flush_para()
+            k = 'ul' if m_ul else 'ol'
+            if kind and kind != k:
+                flush_list()
+            kind = k
+            items.append((m_ul or m_ol).group(1))
+        else:
+            flush_list(); para.append(line)
+    flush_para(); flush_list()
+    return '\n'.join(out)
+
+
+def load_posts():
+    folder = os.path.join(ROOT, '_blog')
+    posts, seen = [], set()
+    if not os.path.isdir(folder):
+        return posts
+    for fn in sorted(os.listdir(folder)):
+        if not fn.lower().endswith('.txt') or fn.startswith('_') or fn.upper().startswith('README'):
+            continue
+        where = f'_blog/{fn}'
+        slug = slugify(fn[:-4])
+        if not slug:
+            raise Problem(f'{where}: the file name must use letters and numbers, for example  my-first-post.txt')
+        with open(os.path.join(folder, fn), encoding='utf-8-sig') as f:
+            lines = f.read().splitlines()
+        if '---' not in [l.strip() for l in lines]:
+            raise Problem(f'{where}: I cannot find the line with three dashes ( --- ) that separates the details '
+                          f'(Title, Date...) from the article text.')
+        cut = [l.strip() for l in lines].index('---')
+        meta = {}
+        for n, raw in enumerate(lines[:cut], 1):
+            line = raw.strip()
+            if not line or line.startswith('#'):
+                continue
+            if ':' not in line:
+                raise Problem(f'{where}, line {n}: "{line[:50]}" is missing a colon ( : ). '
+                              f'Every detail line looks like  Label: value')
+            k, v = line.split(':', 1)
+            k = re.sub(r'\s+', ' ', k.strip().lower())
+            if k not in BLOG_LABELS:
+                raise Problem(f'{where}, line {n}: I do not know the label "{k}". '
+                              f'Allowed: Title, Date, Summary, Photo, Photo alt, Draft.')
+            meta[k] = v.strip()
+        if not meta.get('title'):
+            raise Problem(f'{where}: there is no "Title:" line.')
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', meta.get('date', '')):
+            raise Problem(f'{where}: Date must look like  Date: 2026-12-05  (year-month-day). '
+                          f'You wrote "{meta.get("date", "")}".')
+        try:
+            __import__('datetime').date.fromisoformat(meta['date'])
+        except ValueError:
+            raise Problem(f'{where}: "{meta["date"]}" is not a real date.')
+        if yes(meta.get('draft', 'no')):
+            continue
+        body_lines = lines[cut + 1:]
+        if not any(l.strip() for l in body_lines):
+            raise Problem(f'{where}: the article text under the --- line is empty.')
+        photo = meta.get('photo', '').strip()
+        if photo and not os.path.exists(os.path.join(ROOT, 'images', 'blog', photo)):
+            raise Problem(f'{where}: Photo "{photo}" is not in the folder images/blog/. '
+                          f'Upload it there first, or remove the Photo line.')
+        text = ' '.join(l.strip() for l in body_lines)
+        plain = re.sub(r'[*#\[\]()]', ' ', text)
+        words = len(plain.split())
+        summary = meta.get('summary') or first_sentence(re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', text.replace('**', '')), 170)
+        if slug in seen:
+            raise Problem(f'{where}: another post has the same file name.')
+        seen.add(slug)
+        posts.append({'slug': slug, 'title': meta['title'], 'date': meta['date'], 'summary': summary,
+                      'photo': photo, 'photo_alt': meta.get('photo alt') or meta['title'],
+                      'html': render_body(body_lines), 'mins': max(1, round(words / 200.0))})
+    posts.sort(key=lambda p: (p['date'], p['slug']), reverse=True)
+    return posts
+
+
+def shop_box(products):
+    cards = []
+    for p in [q for q in products if not q['sold_out']][:4]:
+        im = (f'<img src="/{p["photos"][0]}" width="400" height="400" alt="{E(p["name"])} {E(p["size"])}" loading="lazy">'
+              if p['photos'] else '<img class="bm" src="/brand-mark.webp" width="54" height="72" alt="" loading="lazy">')
+        cards.append(f'<a class="sc" href="/products/{p["slug"]}.html"><div class="si">{im}</div>'
+                     f'<b>{E(p["name"])} {E(p["size"])}</b><span>₹{p["price"]}</span></a>')
+    if not cards:
+        return ''
+    return ('<section class="shopbox"><h2>Shop our snacks</h2><p class="sub">Freshly made. Free shipping above ₹499.</p>'
+            f'<div class="sgrid">{"".join(cards)}</div></section>')
+
+
+def blog_shell(title, desc, url, body, ld, og_type='website', og_img=None):
+    img = og_img or f'{SITE}/og-image.jpg'
+    return f'''<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#fff112">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="Ashwini's Snack Party">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{img}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:image" content="{img}">
+<meta name="google-site-verification" content="NjvBoyBBRE1MD6qrsU2FyQ5xGMgKo43pIJxCE67Ri24" />
+{assets.FONTS}
+{assets.GA}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{assets.CSS}{assets.BLOGCSS}{assets.ANIM_CSS}</style>
+</head>
+<body>
+{assets.HEADER}
+<main style="padding:0">
+{body}
+</main>
+{assets.FOOTER}
+{assets.CARTCOUNT_JS}
+{assets.ANIM_JS}
+</body>
+</html>
+'''
+
+
+def post_page(post, posts, products):
+    url = f'{SITE}/blog/{post["slug"]}.html'
+    img = f'{SITE}/images/blog/{post["photo"]}' if post['photo'] else None
+    photo = (f'<div class="pimg"><img src="/images/blog/{E(post["photo"])}" width="1200" height="750" '
+             f'alt="{E(post["photo_alt"])}" fetchpriority="high"></div>') if post['photo'] else ''
+    others = [p for p in posts if p['slug'] != post['slug']][:3]
+    more = ('<section class="moreposts"><h2>More from the blog</h2>' + ''.join(
+        f'<a href="/blog/{o["slug"]}.html">{E(o["title"])}</a>' for o in others) + '</section>') if others else ''
+    body = (f'<article class="post"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span> / </span>'
+            f'<a href="/blog/">Blog</a><span> / </span>{E(post["title"])}</nav>'
+            f'<h1>{E(post["title"])}</h1><p class="meta">{nice_date(post["date"])} · {post["mins"]} min read · '
+            f"Ashwini's Snack Party</p>{photo}<div class=\"pbody\">{post['html']}</div></article>"
+            f'{shop_box(products)}{more}')
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'BlogPosting', '@id': url + '#post', 'headline': post['title'], 'description': post['summary'],
+         'datePublished': post['date'], 'dateModified': post['date'], 'inLanguage': 'en-IN',
+         'mainEntityOfPage': url, 'image': img or f'{SITE}/og-image.jpg',
+         'author': {'@type': 'Organization', 'name': "Ashwini's Snack Party", 'url': SITE + '/'},
+         'publisher': {'@type': 'Organization', 'name': "Ashwini's Snack Party", 'url': SITE + '/'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Blog', 'item': SITE + '/blog/'},
+            {'@type': 'ListItem', 'position': 3, 'name': post['title'], 'item': url}]}]}
+    return blog_shell(f"{post['title']} | Ashwini's Snack Party", post['summary'], url, body, ld, 'article', img)
+
+
+def blog_index(posts, products):
+    url = SITE + '/blog/'
+    if posts:
+        cards = ''
+        for p in posts:
+            im = (f'<img src="/images/blog/{E(p["photo"])}" width="600" height="375" alt="{E(p["photo_alt"])}" loading="lazy">'
+                  if p['photo'] else '<img class="bm" src="/brand-mark.webp" width="56" height="74" alt="" loading="lazy">')
+            cards += (f'<a class="bc" href="/blog/{p["slug"]}.html"><div class="bi">{im}</div><div class="bt">'
+                      f'<small>{nice_date(p["date"])} · {p["mins"]} min read</small><h2>{E(p["title"])}</h2>'
+                      f'<p>{E(p["summary"])}</p></div></a>')
+        grid = f'<div class="bgrid">{cards}</div>'
+    else:
+        grid = '<p>New posts are coming soon.</p>'
+    body = (f'<section class="bw"><h1>The Snack Party blog</h1><p class="lead">Snack stories, storage tips and ideas '
+            f'for enjoying chakuli, muruku and more.</p>{grid}</section>{shop_box(products)}')
+    ld = {'@context': 'https://schema.org', '@type': 'Blog', 'name': "Ashwini's Snack Party blog", 'url': url,
+          'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': f'{SITE}/blog/{p["slug"]}.html',
+                        'datePublished': p['date']} for p in posts]}
+    return blog_shell("Blog – Snack stories & tips | Ashwini's Snack Party",
+                      'Snack stories, storage tips and ideas for enjoying chakuli, muruku, koduballe, nippat and more '
+                      "from Ashwini's Snack Party.", url, body, ld)
 
 
 def main():
     cfg = load_settings()
     products = load_products()
+    posts = load_posts()
     build_index(products)
     # remove old product pages that no longer exist, then write the current ones
     pdir = os.path.join(ROOT, 'products')
@@ -496,8 +730,17 @@ def main():
             os.remove(os.path.join(pdir, f))
     for p in products:
         write(f'products/{p["slug"]}.html', page_html(p, products, cfg))
-    write('sitemap.xml', build_sitemap(products))
-    write('llms.txt', build_llms(products))
+    bdir = os.path.join(ROOT, 'blog')
+    os.makedirs(bdir, exist_ok=True)
+    keep_b = {q['slug'] + '.html' for q in posts} | {'index.html'}
+    for f in os.listdir(bdir):
+        if f.endswith('.html') and f not in keep_b:
+            os.remove(os.path.join(bdir, f))
+    write('blog/index.html', blog_index(posts, products))
+    for q in posts:
+        write(f'blog/{q["slug"]}.html', post_page(q, posts, products))
+    write('sitemap.xml', build_sitemap(products, posts))
+    write('llms.txt', build_llms(products, posts))
     write('soldout.js',
           '/* Written automatically from products.txt ("Sold out: yes"). Do not edit by hand. */\n'
           'window.SOLD_OUT = ' + js([p['slug'] for p in products if p['sold_out']]) + ';\n')
@@ -506,7 +749,7 @@ def main():
          'soldOut': p['sold_out'], 'page': f'/products/{p["slug"]}.html'} for p in products]},
         ensure_ascii=False, indent=1) + '\n')
     sold = sum(p['sold_out'] for p in products)
-    print(f'OK: {len(products)} products built ({sold} sold out).')
+    print(f'OK: {len(products)} products built ({sold} sold out), {len(posts)} blog posts.')
     for p in products:
         print(f"  - {p['key']}  ₹{p['price']}  page: /products/{p['slug']}.html  photos: {len(p['photos'])}"
               + ('  [SOLD OUT]' if p['sold_out'] else ''))
