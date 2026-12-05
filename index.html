@@ -3816,6 +3816,9 @@ renderCart();
 (function(){
   if(!document.documentElement.classList.contains('embed')) return;
   var m=document.querySelector('meta[name="robots"]'); if(m) m.setAttribute('content','noindex,nofollow');
+  /* inside a product page, the checkout's back arrow returns to the cart */
+  var bb=document.getElementById('checkout-back-button');
+  if(bb) bb.addEventListener('click',function(){ setTimeout(function(){ try{ openCart(); }catch(e){} },0); });
   var armed=false;
   function busy(){
     var a=document.getElementById('cart-drawer'),c=document.getElementById('checkout-screen');
