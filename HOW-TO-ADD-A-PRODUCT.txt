@@ -1,0 +1,63 @@
+ASHWINI'S SNACK PARTY - HOW TO MANAGE PRODUCTS (no coding needed)
+==================================================================
+Website repo on GitHub: kaushiknayak95 / ashwinisnackparty.github.io
+You only ever edit:  products.txt   settings.txt   and the photos folders.
+Never edit index.html or the products folder by hand (they are rewritten
+automatically and your edits would be lost).
+
+
+A. ADD A NEW PRODUCT
+--------------------
+1. PHOTOS (optional, can be added later)
+   Page name = product name + size, all lowercase, words joined with dashes.
+       Ribbon Pakoda, 200g   ->   ribbon-pakoda-200g
+   On your computer make a folder with exactly that name, put the photos
+   inside named 1.webp, 2.webp, 3.webp  (.jpg or .png also work; use only
+   ONE file per number, e.g. not both 1.jpg and 1.png).
+   On GitHub open  images > images , click  Add file > Upload files ,
+   drag the WHOLE FOLDER in, click Commit changes.
+   (Do not use "Create new file" for this. It makes a file, not a folder.)
+   No photos yet? Skip this. The site shows "Photo coming soon".
+
+2. ADD THE PRODUCT TO THE LIST
+   On GitHub open  products.txt , click the pencil (Edit).
+   Go to the bottom, press Enter twice (one empty line), and type:
+
+       Name: Ribbon Pakoda
+       Size: 200g
+       Price: 70
+       Description: Crunchy ribbon-shaped snack made fresh.
+
+   Optional extra lines:
+       Ingredients: Gram flour, rice flour, chilli, salt
+       Shelf life: 45 days
+       Also called: Ribbon murukku
+   Do NOT add a "Page name:" line for new products. Only the first 8
+   products have one.
+   Click Commit changes, then Commit changes again.
+
+3. WAIT ABOUT 2 MINUTES, then refresh the website.
+   Open the Actions tab on GitHub: a GREEN TICK = done.
+   A RED CROSS = a typing mistake. Click it, it names the line in
+   products.txt to fix.
+
+
+B. OTHER CHANGES (all in products.txt, then Commit changes)
+-----------------------------------------------------------
+Sold out:     add a line   Sold out: yes     (delete that line when back)
+Change price: change the number after "Price:"   (check the live site after)
+Remove item:  delete all its lines (and one blank line)
+Order on site = order in the file (top to bottom)
+Make sure there is ONE empty line between two products, and every line
+looks like   Label: value   (with the colon). Price = numbers only (70).
+
+
+C. THINGS TO KNOW
+-----------------
+- Payment prices come from the website automatically. You never need to
+  edit Cloudflare when you add a product or change a price.
+- Changes can take up to ~10 minutes to show for some visitors.
+  For instant: Cloudflare > Caching > Purge Everything.
+- If something goes wrong: look at the Actions tab first.
+- Keep 2-step login (two-factor) ON for GitHub and Cloudflare.
+- Site-wide wording (like "Made in:") is in settings.txt.
