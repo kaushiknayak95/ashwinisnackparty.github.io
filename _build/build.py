@@ -360,7 +360,7 @@ def page_html(p, products, cfg):
             f'<div class="mgrid">{others}</div></section>') if rel else ''
     revs = ''.join(
         f'<figure class="rvc"><div><div class="st" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{q}”</blockquote></div>'
-        f'<figcaption><b>{n_}</b><small>Google · {d}</small></figcaption></figure>' for q, n_, d in REVIEWS)
+        f'<figcaption><b>{n_}</b><small>Google review</small></figcaption></figure>' for q, n_, d in REVIEWS)
 
     ship_from = f"We ship from {made}. " if made else ''
     faq = [("Where do you ship from, and what does shipping cost?",
