@@ -3790,5 +3790,20 @@ renderCart();
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
 </script>
+<script>
+/* clicking a product photo opens that product's page (arrows still change photos) */
+(function(){
+  var slug={"Rice Chakuli (300g)":"rice-chakuli-300g","Muruku (200g)":"muruku","Tomato Muruku (200g)":"tomato-muruku","Potato Chakuli (200g)":"potato-chakuli","Palak Chakuli (200g)":"palak-chakuli","Rice Chakuli (200g)":"baby-chakli-200g","Koduballe (200g)":"koduballe","Nippat (200g)":"nippat"};
+  document.querySelectorAll('.product-grid .card[data-product]').forEach(function(card){
+    var top=card.querySelector('.card-top'),s=slug[card.getAttribute('data-product')];
+    if(!top||!s)return;
+    top.style.cursor='pointer';
+    top.addEventListener('click',function(e){
+      if(e.target.closest('.g-nav,.g-dots,button,a'))return;
+      location.href='/products/'+s+'.html';
+    });
+  });
+})();
+</script>
 </body>
 </html>
