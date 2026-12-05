@@ -2087,6 +2087,13 @@ footer h3,footer h4,footer strong{font-weight:600}
 html.embed,html.embed body{background:transparent !important}
 html.embed body > *:not(#cart-overlay):not(#cart-drawer):not(#checkout-screen):not(#order-confirmation):not(script):not(style):not([class*="razorpay"]){display:none !important}
 </style>
+<style>
+.card.soldout .card-top{position:relative}
+.card.soldout .card-top img,.card.soldout .photo-soon{opacity:.45;filter:grayscale(.6)}
+.so-tag{position:absolute;top:12px;left:12px;z-index:3;background:#000;color:#fff;font:700 .72rem var(--ff);letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.card.soldout .product-quantity,.card.soldout .add-cart{display:none !important}
+.so-btn{display:block;width:100%;height:44px;border:0;border-radius:999px;background:#e9e9e9;color:#777;font:700 .95rem var(--ff);cursor:not-allowed}
+</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
@@ -2734,7 +2741,8 @@ html.embed body > *:not(#cart-overlay):not(#cart-drawer):not(#checkout-screen):n
   <div class="fbar"><div>© 2026 Ashwini's Snack Party. All rights reserved.</div></div>
 </div>
   
-  <script>
+  <script src="/soldout.js?v=1"></script>
+<script>
 const PRODUCTS = {
   "Rice Chakuli (300g)": { price: 85, weight: 0.3, pack: "300g" },
   "Muruku (200g)": { price: 65, weight: 0.2, pack: "200g" },
@@ -2746,6 +2754,15 @@ const PRODUCTS = {
   "Nippat (200g)": { price: 65, weight: 0.2, pack: "200g" }
 };
 
+
+/* Sold-out products (listed in soldout.js) cannot be bought: take them out of the price list, so they also drop out of carts and suggestions. */
+const SLUGS = {
+  "Rice Chakuli (300g)": "rice-chakuli-300g", "Muruku (200g)": "muruku", "Tomato Muruku (200g)": "tomato-muruku",
+  "Potato Chakuli (200g)": "potato-chakuli", "Palak Chakuli (200g)": "palak-chakuli", "Rice Chakuli (200g)": "baby-chakli-200g",
+  "Koduballe (200g)": "koduballe", "Nippat (200g)": "nippat"
+};
+const SOLD_OUT_LIST = Array.isArray(window.SOLD_OUT) ? window.SOLD_OUT : [];
+Object.keys(SLUGS).forEach(function(n){ if (SOLD_OUT_LIST.indexOf(SLUGS[n]) !== -1) delete PRODUCTS[n]; });
 
 /* Shown to customers. Internal keys stay the same because the payment Worker uses them. */
 const DISPLAY_NAMES = { "Rice Chakuli (200g)": "Baby Chakli (200g)" };
@@ -3828,6 +3845,20 @@ renderCart();
     if(busy()){armed=true;say('open');return;}
     if(armed){armed=false;say('closed');}
   },300);
+})();
+</script>
+<script>
+/* mark sold-out products on the cards */
+(function(){
+  var list=window.SOLD_OUT||[]; if(!list.length) return;
+  var slug={"Rice Chakuli (300g)":"rice-chakuli-300g","Muruku (200g)":"muruku","Tomato Muruku (200g)":"tomato-muruku","Potato Chakuli (200g)":"potato-chakuli","Palak Chakuli (200g)":"palak-chakuli","Rice Chakuli (200g)":"baby-chakli-200g","Koduballe (200g)":"koduballe","Nippat (200g)":"nippat"};
+  document.querySelectorAll('.product-grid .card[data-product]').forEach(function(card){
+    if(list.indexOf(slug[card.getAttribute('data-product')])===-1) return;
+    card.classList.add('soldout');
+    var top=card.querySelector('.card-top'); if(top&&!top.querySelector('.so-tag')){var t=document.createElement('span');t.className='so-tag';t.textContent='Sold out';top.appendChild(t);}
+    var act=card.querySelector('.product-cart-actions');
+    if(act&&!act.querySelector('.so-btn')){var b=document.createElement('button');b.type='button';b.className='so-btn';b.disabled=true;b.textContent='Sold out';act.appendChild(b);}
+  });
 })();
 </script>
 </body>
