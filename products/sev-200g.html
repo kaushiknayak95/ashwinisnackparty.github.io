@@ -152,6 +152,18 @@ footer.site-footer{background:#000;color:#fff;margin-top:0}
 .faq details p{margin:10px 0 0;color:#444}
 @media(max-width:1000px){.rvg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rvg::-webkit-scrollbar{display:none}.rvc,.rvc:nth-child(n+4){display:flex;scroll-snap-align:start;padding:26px 24px 22px}.mgrid{grid-template-columns:1fr 1fr;gap:14px}.mc .qa{height:46px;font-size:.9rem}.pdp{grid-template-columns:1fr;gap:22px;padding-top:20px}.tiles{flex-direction:row;overflow-x:auto;gap:10px;scrollbar-width:none}.tiles::-webkit-scrollbar{display:none}.tile{flex:0 0 132px;min-height:96px}.thumbs button{width:64px;height:64px}.add{height:54px}}
 </style>
+<script>
+/* always start at the top on reload */
+(function(){
+  try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
+  function top(){
+    var h = document.documentElement, old = h.style.scrollBehavior;
+    h.style.scrollBehavior = 'auto'; window.scrollTo(0,0); h.style.scrollBehavior = old;
+  }
+  window.addEventListener('pageshow', function(e){ var n; try{ n = performance.getEntriesByType('navigation')[0]; }catch(x){} if (e.persisted || (n && n.type === 'reload')) top(); });
+  window.addEventListener('load', function(){ var n; try{ n = performance.getEntriesByType('navigation')[0]; }catch(x){} if (n && n.type === 'reload') { top(); setTimeout(top,60); } });
+})();
+</script>
 </head>
 <body>
 <div class="announcement">🚚 Free shipping above ₹499</div>
