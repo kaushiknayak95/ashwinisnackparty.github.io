@@ -2043,20 +2043,33 @@ footer h3,footer h4,footer strong{font-weight:600}
 }
 </style>
 <script>
-/* always start at the top on reload */
+/* reload: start at the top.  Back button (e.g. returning from a product page): come back to where you were. */
 (function(){
-  try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
-  function top(){
+  var KEY='ashwiniHomeY', type='';
+  try{ var n0=performance.getEntriesByType('navigation')[0]; type=n0&&n0.type||''; }catch(e){}
+  var embedded=false; try{ embedded = window.self!==window.top; }catch(e){ embedded=true; }
+  try{ if('scrollRestoration' in history) history.scrollRestoration = (type==='reload') ? 'manual' : 'auto'; }catch(e){}
+  function jump(y){
     var h = document.documentElement, old = h.style.scrollBehavior;
-    h.style.scrollBehavior = 'auto'; window.scrollTo(0,0); h.style.scrollBehavior = old;
+    h.style.scrollBehavior = 'auto'; window.scrollTo(0,y); h.style.scrollBehavior = old;
   }
-  try{
-    var nav = performance.getEntriesByType('navigation')[0];
-    var reload = nav && nav.type === 'reload';
-    if (reload && location.hash) history.replaceState(null,'',location.pathname+location.search);
-  }catch(e){}
-  window.addEventListener('pageshow', function(e){ var n; try{ n = performance.getEntriesByType('navigation')[0]; }catch(x){} if (e.persisted || (n && n.type === 'reload')) top(); });
-  window.addEventListener('load', function(){ var n; try{ n = performance.getEntriesByType('navigation')[0]; }catch(x){} if (n && n.type === 'reload') { top(); setTimeout(top,60); } });
+  try{ if (type==='reload' && location.hash) history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+  if(!embedded){
+    var save=function(){ try{ sessionStorage.setItem(KEY, String(Math.round(window.scrollY||0))); }catch(e){} };
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') save(); });
+  }
+  window.addEventListener('pageshow', function(e){
+    var n; try{ n = performance.getEntriesByType('navigation')[0]; }catch(x){}
+    if (n && n.type==='reload' && !e.persisted) jump(0);
+  });
+  window.addEventListener('load', function(){
+    if (type==='reload') { jump(0); setTimeout(function(){jump(0);},60); return; }
+    if (type==='back_forward' && !embedded) {
+      var y=0; try{ y=parseInt(sessionStorage.getItem(KEY)||'0',10)||0; }catch(e){}
+      if (y>0) { var tries=0; (function t(){ if(Math.abs((window.scrollY||0)-y)>40) jump(y); if(++tries<6) setTimeout(t,120); })(); }
+    } else if (type==='navigate') { try{ sessionStorage.removeItem(KEY); }catch(e){} }
+  });
 })();
 </script>
 <style>
