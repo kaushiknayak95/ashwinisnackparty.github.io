@@ -2022,7 +2022,10 @@ footer h3,footer h4,footer strong{font-weight:600}
   try{ var n0=performance.getEntriesByType('navigation')[0]; type=n0&&n0.type||''; }catch(e){}
   var embedded=false; try{ embedded = window.self!==window.top; }catch(e){ embedded=true; }
   try{ if('scrollRestoration' in history) history.scrollRestoration = (type==='reload') ? 'manual' : 'auto'; }catch(e){}
+  var touched=false;
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev,function(){ touched=true; },{passive:true,capture:true}); });
   function jump(y){
+    if(touched) return;
     var h = document.documentElement, old = h.style.scrollBehavior;
     h.style.scrollBehavior = 'auto'; window.scrollTo(0,y); h.style.scrollBehavior = old;
   }
@@ -2036,8 +2039,9 @@ footer h3,footer h4,footer strong{font-weight:600}
     var n; try{ n = performance.getEntriesByType('navigation')[0]; }catch(x){}
     if (n && n.type==='reload' && !e.persisted) jump(0);
   });
+  document.addEventListener('DOMContentLoaded', function(){ if (type==='reload') jump(0); });
   window.addEventListener('load', function(){
-    if (type==='reload') { jump(0); setTimeout(function(){jump(0);},60); return; }
+    if (type==='reload') { jump(0); return; }
     var revisit=false; try{ revisit=!!(history.state && history.state.ashwiniHome); }catch(e){}
     if ((type==='back_forward' || revisit) && !embedded) {
       var y=0; try{ y=parseInt(sessionStorage.getItem(KEY)||'0',10)||0; }catch(e){}
@@ -2417,6 +2421,8 @@ html.embed body > *:not(#cart-overlay):not(#cart-drawer):not(#checkout-screen):n
         <p class="rv-note">Reviews shown as posted by customers on Google.</p>
       </div>
     </section>
+
+    {{GEN_BLOG_HOME}}
 
     <section class="band" id="quality">
       <div class="container band-grid">
