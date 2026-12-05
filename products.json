@@ -70,7 +70,7 @@
    "size": "200g",
    "price": 65,
    "weight": 0.2,
-   "soldOut": true,
+   "soldOut": false,
    "page": "/products/nippat.html"
   },
   {
