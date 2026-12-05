@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-IN">
-<head> 
+<head>
+<script>if(/[?&]embed=1/.test(location.search)){document.documentElement.classList.add("embed");}</script> 
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1693,7 +1694,7 @@ nav{font-size:.85rem !important;gap:22px !important}
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-BY62BQ5RY7');
+gtag('config', 'G-BY62BQ5RY7', {send_page_view: !/[?&]embed=1/.test(location.search)});
 </script>
 <style>
 .reviews{background:#fff;padding:72px 0}
@@ -2082,6 +2083,11 @@ footer h3,footer h4,footer strong{font-weight:600}
 @media(max-width:800px){#checkout-summary-items{max-height:210px}}
 </style>
 <style>.product-grid .card h3 a.pl{color:inherit;text-decoration:none}.product-grid .card h3 a.pl:hover{text-decoration:underline;text-underline-offset:3px}</style>
+<style>
+/* embedded cart (opened from a product page): show only the cart, checkout and confirmation */
+html.embed,html.embed body{background:transparent !important}
+html.embed body > *:not(#cart-overlay):not(#cart-drawer):not(#checkout-screen):not(#order-confirmation):not(script):not(style):not([class*="razorpay"]){display:none !important}
+</style>
 </head>
 <body>
   <div class="announcement">🚚 Free shipping above ₹499</div>
@@ -3803,6 +3809,22 @@ renderCart();
       location.href='/products/'+s+'.html';
     });
   });
+})();
+</script>
+<script>
+/* when embedded in a product page: tell the page when the cart is fully closed */
+(function(){
+  if(!document.documentElement.classList.contains('embed')) return;
+  var m=document.querySelector('meta[name="robots"]'); if(m) m.setAttribute('content','noindex,nofollow');
+  var armed=false;
+  function busy(){
+    var a=document.getElementById('cart-drawer'),b=document.getElementById('checkout-screen');
+    return (a&&a.classList.contains('open'))||(b&&b.classList.contains('open'))||document.getElementById('order-confirmation')||document.querySelector('[class*="razorpay"]');
+  }
+  setInterval(function(){
+    if(busy()){armed=true;return;}
+    if(armed){armed=false;try{parent.postMessage({ashwiniCart:'closed'},location.origin);}catch(e){}}
+  },350);
 })();
 </script>
 </body>
