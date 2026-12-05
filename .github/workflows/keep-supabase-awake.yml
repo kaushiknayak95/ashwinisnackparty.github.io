@@ -1,0 +1,37 @@
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: '17 3 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one row from the database
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_TABLE: ${{ secrets.SUPABASE_TABLE }}
+        run: |
+          set -e
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ] || [ -z "$SUPABASE_TABLE" ]; then
+            echo "A secret is missing."
+            exit 1
+          fi
+          if [ "${SUPABASE_ANON_KEY#sb_}" != "$SUPABASE_ANON_KEY" ]; then
+            code=$(curl -s -o /dev/null -w "%{http_code}" \
+              "$SUPABASE_URL/rest/v1/$SUPABASE_TABLE?select=*&limit=1" \
+              -H "apikey: $SUPABASE_ANON_KEY")
+          else
+            code=$(curl -s -o /dev/null -w "%{http_code}" \
+              "$SUPABASE_URL/rest/v1/$SUPABASE_TABLE?select=*&limit=1" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+          fi
+          echo "Supabase answered: $code"
+          if [ "$code" != "200" ]; then
+            echo "Expected 200. Check the project URL, key and table name."
+            exit 1
+          fi
