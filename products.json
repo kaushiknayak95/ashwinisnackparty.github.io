@@ -72,6 +72,15 @@
    "weight": 0.2,
    "soldOut": true,
    "page": "/products/nippat.html"
+  },
+  {
+   "key": "Sev (200g)",
+   "name": "Sev",
+   "size": "200g",
+   "price": 85,
+   "weight": 0.2,
+   "soldOut": false,
+   "page": "/products/sev.html"
   }
  ]
 }

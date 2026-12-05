@@ -2,7 +2,7 @@
 
 > Crunchy South Indian snacks, made to be shared. Order online and we deliver across India.
 
-Ashwini's Snack Party sells traditional South Indian savoury snacks online: rice chakuli, muruku, tomato muruku, potato chakuli, palak chakuli, baby chakli, koduballe, nippat. Chakuli is also called chakli or murukku.
+Ashwini's Snack Party sells traditional South Indian savoury snacks online: rice chakuli, muruku, tomato muruku, potato chakuli, palak chakuli, baby chakli, koduballe, nippat, sev. Chakuli is also called chakli or murukku.
 
 ## Products and prices (INR)
 - Rice Chakuli, 300g: ₹85
@@ -13,6 +13,7 @@ Ashwini's Snack Party sells traditional South Indian savoury snacks online: rice
 - Baby Chakli, 200g: ₹65
 - Koduballe, 200g: ₹65
 - Nippat, 200g: ₹65 (sold out)
+- Sev, 200g: ₹85
 
 ## Ordering, shipping and payment
 - Order on the website: https://ashwinisnackparty.com/#products
