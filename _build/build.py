@@ -248,7 +248,7 @@ def blog_home(posts):
         cards += (f'<a class="bc" href="/blog/{p["slug"]}.html"><div class="bi">{im}</div><div class="bt">'
                   f'<small>{nice_date(p["date"])} · {p["mins"]} min read</small><h3>{E(p["title"])}</h3>'
                   f'<p>{E(p["summary"])}</p></div></a>')
-    return ('<style>' + assets.BLOGCSS + '.bloghome{background:#fff;padding:72px 0}.bloghome h2{margin:0 0 26px}'
+    return ('<style>' + assets.BLOGCSS + '.bloghome{background:#fff;padding:72px 0}.bloghome h2{margin:0 0 26px;font-size:clamp(2.1rem,3.6vw,3.7rem);line-height:1.06;letter-spacing:-.03em;font-weight:800;color:#0a0a0a}'
             '.bc h3{margin:0;font-size:1.18rem;line-height:1.3;font-weight:800;color:#000}'
             '.bloghome .allposts{display:inline-block;margin-top:26px;font-weight:800;color:#000}</style>'
             '<section class="bloghome" id="blog"><div class="container"><div class="kicker">From the blog</div>'
@@ -725,7 +725,7 @@ def blog_index(posts, products):
         grid = f'<div class="bgrid">{cards}</div>'
     else:
         grid = '<p>New posts are coming soon.</p>'
-    body = (f'<section class="bw"><h1>The Snack Party blog</h1><p class="lead">Snack stories, storage tips and ideas '
+    body = (f'<section class="bw"><h1>The Snack Party <span class="hl-bar">blog</span></h1><p class="lead">Snack stories, storage tips and ideas '
             f'for enjoying chakuli, muruku and more.</p>{grid}</section>{shop_box(products)}')
     ld = {'@context': 'https://schema.org', '@type': 'Blog', 'name': "Ashwini's Snack Party blog", 'url': url,
           'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': f'{SITE}/blog/{p["slug"]}.html',
