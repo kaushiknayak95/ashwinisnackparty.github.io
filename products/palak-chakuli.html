@@ -200,20 +200,22 @@ footer.site-footer{background:#000;color:#fff;margin-top:0}
 <script>
 (function(){
   /* open the cart right here on the product page (index.html runs inside an overlay) */
-  var frame=null;
+  var frame=null,beat=0,opened=0;
   function openCartHere(e){
     if(e)e.preventDefault();
     if(frame)return;
     frame=document.createElement('iframe');
     frame.src='/?embed=1#cart';frame.title='Your cart';frame.setAttribute('allow','payment *');
     frame.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:1000;background:transparent;color-scheme:normal';
-    document.body.appendChild(frame);document.body.style.overflow='hidden';
+    document.body.appendChild(frame);document.body.style.overflow='hidden';opened=Date.now();beat=Date.now();
   }
   function closeCartHere(){
     if(frame){frame.remove();frame=null;}document.body.style.overflow='';
     try{var c=JSON.parse(localStorage.getItem('ashwiniCart'))||[];var n=c.reduce(function(a,i){return a+(+i.quantity||0)},0);var el=document.getElementById('cart-count');if(el)el.textContent=n;}catch(x){}
   }
-  window.addEventListener('message',function(ev){if(ev.origin===location.origin&&ev.data&&ev.data.ashwiniCart==='closed')closeCartHere();});
+  window.addEventListener('message',function(ev){if(ev.origin!==location.origin||!ev.data)return;if(ev.data.ashwiniCart==='open')beat=Date.now();if(ev.data.ashwiniCart==='closed')closeCartHere();});
+  /* safety net: if the cart overlay stops reporting, never leave an invisible layer blocking the page */
+  setInterval(function(){if(frame&&Date.now()-opened>4000&&Date.now()-beat>2500)closeCartHere();},1000);
   document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href="/#cart"]');if(a)openCartHere(ev);});
 })();
 (function(){
