@@ -1,0 +1,25 @@
+# Ashwini's Snack Party
+
+> Crunchy South Indian snacks, made to be shared. Order online and we deliver across India.
+
+Ashwini's Snack Party sells traditional South Indian savoury snacks online: {{PRODUCT_NAMES}}. Chakuli is also called chakli or murukku.
+
+## Products and prices (INR)
+{{PRODUCT_LINES}}
+
+## Ordering, shipping and payment
+- Order on the website: https://ashwinisnackparty.com/#products
+- Free shipping on orders above ₹499. Smaller orders pay a flat ₹100 delivery charge.
+- Delivery across India. Pay securely online with UPI, cards or net banking (Razorpay).
+- Shipping details: https://ashwinisnackparty.com/shipping.html
+- Refund policy: https://ashwinisnackparty.com/refund.html
+
+## Contact
+- WhatsApp: +91 7019259405
+- Email: hello@ashwinisnackparty.com
+- Instagram: https://www.instagram.com/ashwinisnackparty/
+
+## Pages
+- Home and shop: https://ashwinisnackparty.com/
+- Privacy: https://ashwinisnackparty.com/privacy.html
+- Terms: https://ashwinisnackparty.com/terms.html
