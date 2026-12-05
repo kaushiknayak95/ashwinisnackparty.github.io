@@ -71,7 +71,6 @@ Name: Nippat
 Size: 200g
 Price: 65
 Page name: nippat
-Sold out: yes
 Also called: Nippattu, Thattai
 Description: Nippat (also called nippattu or thattai) is a flat, crisp, spiced disc snack from Karnataka, loved with chai.
 
