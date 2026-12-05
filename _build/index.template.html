@@ -2038,10 +2038,12 @@ footer h3,footer h4,footer strong{font-weight:600}
   });
   window.addEventListener('load', function(){
     if (type==='reload') { jump(0); setTimeout(function(){jump(0);},60); return; }
-    if (type==='back_forward' && !embedded) {
+    var revisit=false; try{ revisit=!!(history.state && history.state.ashwiniHome); }catch(e){}
+    if ((type==='back_forward' || revisit) && !embedded) {
       var y=0; try{ y=parseInt(sessionStorage.getItem(KEY)||'0',10)||0; }catch(e){}
       if (y>0) { var tries=0; (function t(){ if(Math.abs((window.scrollY||0)-y)>40) jump(y); if(++tries<6) setTimeout(t,120); })(); }
     } else if (type==='navigate') { try{ sessionStorage.removeItem(KEY); }catch(e){} }
+    if(!embedded){ try{ history.replaceState({ashwiniHome:1},'',location.href); }catch(e){} }
   });
 })();
 </script>
