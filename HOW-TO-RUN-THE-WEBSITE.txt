@@ -1,0 +1,125 @@
+ASHWINI'S SNACK PARTY - HOW TO RUN THE WEBSITE (no coding needed)
+==================================================================
+Website: https://ashwinisnackparty.com
+Code home: GitHub  kaushiknayak95 / ashwinisnackparty.github.io
+
+THE ONE RULE
+------------
+You only edit these:
+   products.txt     (the product list)
+   settings.txt     (site-wide wording)
+   _blog/           (one .txt file per blog post)
+   images/          (photos)
+NEVER edit by hand: index.html, products/ folder, blog/ folder (no underscore),
+sitemap.xml, products.json, llms.txt, soldout.js. A robot rewrites them
+after every change, and your edits would be lost.
+
+HOW EVERY CHANGE WORKS
+----------------------
+1. Edit or upload on GitHub, then click Commit changes.
+2. Open the Actions tab. Wait for the GREEN TICK on "Build shop pages".
+   - Grey "!" icons on "pages build and deployment" = harmless (replaced by
+     a newer run).
+   - RED CROSS on "Build shop pages" = a typing mistake. Click it, open the
+     red step, it names the file and line to fix. The old site stays online.
+3. Refresh the website with Ctrl+Shift+R. Visitors may need up to ~10 minutes.
+
+
+A. ADD A PRODUCT
+----------------
+1. Photos (optional, can be added later)
+   Page name = name + size, small letters, joined with dashes:
+       Ribbon Pakoda, 200g   ->   ribbon-pakoda-200g
+   On your computer make a folder with that exact name. Put photos inside
+   named 1.webp, 2.webp, 3.webp (.jpg/.png also work; ONE file per number).
+   On GitHub open  images > images , Add file > Upload files, drag the
+   WHOLE FOLDER in, Commit changes.
+   No photos yet? Skip. The site shows "Photo coming soon".
+2. Open products.txt, click the pencil. At the bottom press Enter twice and add:
+
+       Name: Ribbon Pakoda
+       Size: 200g
+       Price: 70
+       Description: Crunchy ribbon-shaped snack made fresh.
+
+   Optional lines:  Ingredients: ...   Shelf life: 45 days   Also called: ...
+   Do NOT add a "Page name:" line for new products.
+3. Commit changes. Check the Actions tab.
+
+Other product changes (all in products.txt):
+   Sold out        add the line   Sold out: yes   (delete it when back in stock)
+   Change price    change the number after "Price:"
+   Remove product  delete all its lines (and one blank line)
+   Order on site   = order in the file, top to bottom
+   One empty line between products. Every line is  Label: value  (colon).
+   Price = numbers only.
+Payment prices come from the site automatically. You never edit Cloudflare
+for prices or new products.
+
+
+B. WRITE A BLOG POST
+--------------------
+1. On GitHub open the folder _blog, Add file > Create new file.
+2. File name: small letters and dashes, ending .txt, e.g.  how-to-store-snacks.txt
+   (it becomes  /blog/how-to-store-snacks.html)
+3. Type it like this:
+
+Title: How to store snacks
+Date: 2026-12-10
+Summary: One or two sentences shown on the blog list and on Google.
+---
+First paragraph.
+
+## A heading
+
+- a bullet
+- another bullet
+
+1. a numbered step
+
+A product link: [Rice Chakuli](/products/rice-chakuli-300g.html).  **bold**
+
+4. Commit changes. Check Actions. Open /blog/.
+
+Rules:
+- Details first, then a line with three dashes (---), then the article.
+- Date is year-month-day.   An empty line starts a new paragraph.
+- Optional lines before the ---:
+     Photo: chips5.png            (file must be in images/blog/)
+     Photo alt: what the photo shows
+     Draft: yes                   (hides the post; delete the line to publish)
+- Edit a post: open its file in _blog, pencil, Commit.
+- Delete a post: delete its file.
+- The home page automatically shows the 3 NEWEST posts under the reviews.
+- Details also in  _blog/HOW-TO-WRITE-A-POST.md
+
+
+C. BLOG PHOTOS
+--------------
+- Put photos in  images/blog/   (on GitHub: open the images folder, Add file >
+  Upload files, drag a folder named  blog  containing the photos).
+- File names: small letters, no spaces, no brackets:  chips5.png  (not
+  "Copy of chips (5).png"). Rename on GitHub: open file, ... menu, Rename.
+- Wide landscape photos, under ~300 KB, look best (cards crop to 16:10).
+- Then add  Photo:  and  Photo alt:  lines to the post (see B).
+  The name must match exactly, including capital letters.
+
+
+D. IF SOMETHING GOES WRONG
+--------------------------
+- Always look at the Actions tab first. Red cross > click > read the message.
+- Site looks old? Ctrl+Shift+R. Still old after 10 min? Check Actions is green.
+- Photo not showing? Check the file name and the folder (images/blog/ for
+  blog, images/images/<page-name>/ for products).
+- A post not showing? Check the line  ---  exists, Date is YYYY-MM-DD, and
+  there is no "Draft: yes".
+- To rebuild without changing anything: Actions > Build shop pages >
+  Run workflow.
+
+
+E. KEEP SAFE
+------------
+- Keep 2-step login ON for GitHub and Cloudflare.
+- Keep a copy of this file, products.txt and settings.txt on your computer.
+- Cloudflare Worker "ashwini-snack-payment" handles payments. Do not change
+  it. It reads prices from the website automatically.
