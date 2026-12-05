@@ -247,6 +247,7 @@ def build_index(products):
         f'  {js(p["key"])}: {js("/" + p["photos"][0]) if p["photos"] else js("")}' for p in products) + '\n}'
     t = t.replace('{{GEN_PRODUCTS_JS}}', prod_js).replace('{{GEN_SLUGS_JS}}', slugs_js)
     t = t.replace('{{GEN_THUMBS_JS}}', thumbs_js)
+    t = t.replace('{{GEN_ANIM}}', '<style>' + assets.ANIM_CSS + '</style>' + assets.ANIM_JS)
     t = t.replace('{{GEN_CARDS}}', '\n'.join(card_html(p) for p in products))
     # structured data: keep the business entries, replace the product entries
     m = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', t, re.S)
@@ -398,7 +399,7 @@ def page_html(p, products, cfg):
 {assets.FONTS}
 {assets.GA}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>{assets.CSS}{assets.PCSS}</style>
+<style>{assets.CSS}{assets.PCSS}{assets.ANIM_CSS}</style>
 <script>
 /* always start at the top on reload */
 (function(){{
@@ -436,6 +437,7 @@ def page_html(p, products, cfg):
 {more}
 </main>
 {assets.FOOTER}
+{assets.ANIM_JS}
 <script src="/soldout.js?v={TODAY}"></script>
 {assets.SCRIPT_P % (json.dumps(p['key']), price, json.dumps(slug))}
 </body>
