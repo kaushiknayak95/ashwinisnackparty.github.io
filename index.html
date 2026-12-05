@@ -289,8 +289,8 @@
    "@type": "Product",
    "name": "Sev (200g)",
    "description": "Sev is a crunchy, savory South Asian snack made of thin, noodle-like strands of spiced chickpea flour (besan) dough that are pressed through a perforated mold…",
-   "image": "https://ashwinisnackparty.com/og-image.jpg",
-   "url": "https://ashwinisnackparty.com/products/sev.html",
+   "image": "https://ashwinisnackparty.com/images/images/sev-200g/1.png",
+   "url": "https://ashwinisnackparty.com/products/sev-200g.html",
    "brand": {
     "@type": "Brand",
     "name": "Ashwini's Snack Party"
@@ -302,7 +302,7 @@
    },
    "offers": {
     "@type": "Offer",
-    "url": "https://ashwinisnackparty.com/products/sev.html",
+    "url": "https://ashwinisnackparty.com/products/sev-200g.html",
     "priceCurrency": "INR",
     "price": "85",
     "availability": "https://schema.org/InStock",
@@ -2649,14 +2649,14 @@ html.embed body > *:not(#cart-overlay):not(#cart-drawer):not(#checkout-screen):n
   <article class="card" data-product="Sev (200g)">
     <div class="card-top">
       <div class="gallery" data-gallery>
-        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div></div></div>
+        <div class="g-track"><div class="g-slide"><div class="photo-soon"><img src="brand-mark.webp" width="52" height="69" alt="" loading="lazy"><span>Photo coming soon</span></div><img src="images/images/sev-200g/1.png" width="1200" height="1200" alt="Sev 200g pack by Ashwini&#x27;s Snack Party, a crunchy South Indian snack (photo 1 of 1)" loading="lazy" decoding="async"></div></div>
         <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
         <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
         <div class="g-dots"></div>
       </div>
     </div>
     <div class="card-body">
-      <h3><a class="pl" href="/products/sev.html">Sev</a></h3>
+      <h3><a class="pl" href="/products/sev-200g.html">Sev</a></h3>
       <div class="product-bottom">
         <strong class="product-price">
           <span class="price-value">₹85</span>
@@ -2805,7 +2805,7 @@ const PRODUCTS = {
 
 
 /* Sold-out products (listed in soldout.js) cannot be bought: take them out of the price list, so they also drop out of carts and suggestions. */
-const SLUGS = {"Rice Chakuli (300g)": "rice-chakuli-300g", "Muruku (200g)": "muruku", "Tomato Muruku (200g)": "tomato-muruku", "Potato Chakuli (200g)": "potato-chakuli", "Palak Chakuli (200g)": "palak-chakuli", "Baby Chakli (200g)": "baby-chakli-200g", "Koduballe (200g)": "koduballe", "Nippat (200g)": "nippat", "Sev (200g)": "sev"};
+const SLUGS = {"Rice Chakuli (300g)": "rice-chakuli-300g", "Muruku (200g)": "muruku", "Tomato Muruku (200g)": "tomato-muruku", "Potato Chakuli (200g)": "potato-chakuli", "Palak Chakuli (200g)": "palak-chakuli", "Baby Chakli (200g)": "baby-chakli-200g", "Koduballe (200g)": "koduballe", "Nippat (200g)": "nippat", "Sev (200g)": "sev-200g"};
 const SOLD_OUT_LIST = Array.isArray(window.SOLD_OUT) ? window.SOLD_OUT : [];
 Object.keys(SLUGS).forEach(function(n){ if (SOLD_OUT_LIST.indexOf(SLUGS[n]) !== -1) delete PRODUCTS[n]; });
 
@@ -3104,7 +3104,7 @@ const THUMB_DIR = {
   "Baby Chakli (200g)": "/images/images/baby-chakli-200g/1.webp",
   "Koduballe (200g)": "",
   "Nippat (200g)": "",
-  "Sev (200g)": ""
+  "Sev (200g)": "/images/images/sev-200g/1.png"
 };
 
 function renderCart(){
@@ -3861,7 +3861,7 @@ renderCart();
 <script>
 /* clicking a product photo opens that product's page (arrows still change photos) */
 (function(){
-  var slug={"Rice Chakuli (300g)": "rice-chakuli-300g", "Muruku (200g)": "muruku", "Tomato Muruku (200g)": "tomato-muruku", "Potato Chakuli (200g)": "potato-chakuli", "Palak Chakuli (200g)": "palak-chakuli", "Baby Chakli (200g)": "baby-chakli-200g", "Koduballe (200g)": "koduballe", "Nippat (200g)": "nippat", "Sev (200g)": "sev"};
+  var slug={"Rice Chakuli (300g)": "rice-chakuli-300g", "Muruku (200g)": "muruku", "Tomato Muruku (200g)": "tomato-muruku", "Potato Chakuli (200g)": "potato-chakuli", "Palak Chakuli (200g)": "palak-chakuli", "Baby Chakli (200g)": "baby-chakli-200g", "Koduballe (200g)": "koduballe", "Nippat (200g)": "nippat", "Sev (200g)": "sev-200g"};
   document.querySelectorAll('.product-grid .card[data-product]').forEach(function(card){
     var top=card.querySelector('.card-top'),s=slug[card.getAttribute('data-product')];
     if(!top||!s)return;
@@ -3897,7 +3897,7 @@ renderCart();
 /* mark sold-out products on the cards */
 (function(){
   var list=window.SOLD_OUT||[]; if(!list.length) return;
-  var slug={"Rice Chakuli (300g)": "rice-chakuli-300g", "Muruku (200g)": "muruku", "Tomato Muruku (200g)": "tomato-muruku", "Potato Chakuli (200g)": "potato-chakuli", "Palak Chakuli (200g)": "palak-chakuli", "Baby Chakli (200g)": "baby-chakli-200g", "Koduballe (200g)": "koduballe", "Nippat (200g)": "nippat", "Sev (200g)": "sev"};
+  var slug={"Rice Chakuli (300g)": "rice-chakuli-300g", "Muruku (200g)": "muruku", "Tomato Muruku (200g)": "tomato-muruku", "Potato Chakuli (200g)": "potato-chakuli", "Palak Chakuli (200g)": "palak-chakuli", "Baby Chakli (200g)": "baby-chakli-200g", "Koduballe (200g)": "koduballe", "Nippat (200g)": "nippat", "Sev (200g)": "sev-200g"};
   document.querySelectorAll('.product-grid .card[data-product]').forEach(function(card){
     if(list.indexOf(slug[card.getAttribute('data-product')])===-1) return;
     card.classList.add('soldout');
