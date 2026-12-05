@@ -1,0 +1,76 @@
+# ============================================================
+#  YOUR PRODUCT LIST  -  this is the only file you edit to add
+#  or change products.
+#
+#  HOW TO ADD A PRODUCT
+#   1. Copy one whole product block (from "Name:" to "Description:").
+#   2. Paste it at the bottom of this file, with ONE EMPTY LINE before it.
+#   3. Change the words after the colons.  Keep the labels (Name:, Size:...).
+#   4. Upload the photos (see the guide), then press "Commit changes".
+#   Wait about 2 minutes. The product appears on the website.
+#
+#  LABELS YOU CAN USE
+#   Name:         required   e.g.  Ribbon Pakoda
+#   Size:         required   e.g.  200g   (or 500g, 1kg)
+#   Price:        required   numbers only, e.g.  70
+#   Description:  one or two sentences about the snack
+#   Sold out:     write  yes  to show "Sold out". Delete the line (or write no) when back in stock.
+#   Also called:  optional  other names, e.g.  Kodubale, Kodubele
+#   Ingredients:  optional
+#   Shelf life:   optional  e.g.  45 days
+#   Page name:    optional, leave it out. Only for the products that already existed.
+#
+#  Lines starting with # are notes. They are ignored.
+#  Products appear on the website in the same order as in this file.
+# ============================================================
+
+Name: Rice Chakuli
+Size: 300g
+Price: 85
+Page name: rice-chakuli-300g
+Description: Rice chakuli is the classic South Indian spiral snack, also called murukku or chakli: a crisp, light bite that goes with evening tea or a long conversation. Our 300g pack is the best value pack for sharing with family or keeping at home.
+
+Name: Muruku
+Size: 200g
+Price: 65
+Page name: muruku
+Description: Muruku (also spelt murukku) is a crunchy, spiral-shaped South Indian snack that is a favourite at festivals, tea time and travel.
+
+Name: Tomato Muruku
+Size: 200g
+Price: 65
+Page name: tomato-muruku
+Description: Tomato muruku is a tangy, lightly spiced take on the traditional muruku, with the same satisfying crunch.
+
+Name: Potato Chakuli
+Size: 200g
+Price: 65
+Page name: potato-chakuli
+Description: Potato chakuli is a crisp chakli (murukku) variety with a lighter, melt-in-the-mouth bite.
+
+Name: Palak Chakuli
+Size: 200g
+Price: 65
+Page name: palak-chakuli
+Description: Palak chakuli is a spinach-flavoured chakli (murukku) with a fresh, savoury taste and a crisp crunch.
+
+Name: Baby Chakli
+Size: 200g
+Price: 65
+Page name: baby-chakli-200g
+Description: Baby chakli is a small, bite-sized version of the classic chakli (murukku): easy to snack on by the handful.
+
+Name: Koduballe
+Size: 200g
+Price: 65
+Page name: koduballe
+Also called: Kodubale
+Description: Koduballe (also spelt kodubale) is a crunchy, ring-shaped snack from Karnataka, popular at festivals and as a tea-time favourite.
+
+Name: Nippat
+Size: 200g
+Price: 65
+Page name: nippat
+Sold out: yes
+Also called: Nippattu, Thattai
+Description: Nippat (also called nippattu or thattai) is a flat, crisp, spiced disc snack from Karnataka, loved with chai.

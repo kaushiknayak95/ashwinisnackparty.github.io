@@ -1,0 +1,4 @@
+# Site-wide words used on every product page.
+# Leave "Made in:" empty (nothing after the colon) to not mention any place.
+Made in: Udupi, Karnataka
+Vegetarian: yes

@@ -1,0 +1,77 @@
+{
+ "updated": "2026-12-05",
+ "products": [
+  {
+   "key": "Rice Chakuli (300g)",
+   "name": "Rice Chakuli",
+   "size": "300g",
+   "price": 85,
+   "weight": 0.3,
+   "soldOut": false,
+   "page": "/products/rice-chakuli-300g.html"
+  },
+  {
+   "key": "Muruku (200g)",
+   "name": "Muruku",
+   "size": "200g",
+   "price": 65,
+   "weight": 0.2,
+   "soldOut": false,
+   "page": "/products/muruku.html"
+  },
+  {
+   "key": "Tomato Muruku (200g)",
+   "name": "Tomato Muruku",
+   "size": "200g",
+   "price": 65,
+   "weight": 0.2,
+   "soldOut": false,
+   "page": "/products/tomato-muruku.html"
+  },
+  {
+   "key": "Potato Chakuli (200g)",
+   "name": "Potato Chakuli",
+   "size": "200g",
+   "price": 65,
+   "weight": 0.2,
+   "soldOut": false,
+   "page": "/products/potato-chakuli.html"
+  },
+  {
+   "key": "Palak Chakuli (200g)",
+   "name": "Palak Chakuli",
+   "size": "200g",
+   "price": 65,
+   "weight": 0.2,
+   "soldOut": false,
+   "page": "/products/palak-chakuli.html"
+  },
+  {
+   "key": "Baby Chakli (200g)",
+   "name": "Baby Chakli",
+   "size": "200g",
+   "price": 65,
+   "weight": 0.2,
+   "soldOut": false,
+   "page": "/products/baby-chakli-200g.html"
+  },
+  {
+   "key": "Koduballe (200g)",
+   "name": "Koduballe",
+   "size": "200g",
+   "price": 65,
+   "weight": 0.2,
+   "soldOut": false,
+   "page": "/products/koduballe.html"
+  },
+  {
+   "key": "Nippat (200g)",
+   "name": "Nippat",
+   "size": "200g",
+   "price": 65,
+   "weight": 0.2,
+   "soldOut": true,
+   "page": "/products/nippat.html"
+  }
+ ]
+}
