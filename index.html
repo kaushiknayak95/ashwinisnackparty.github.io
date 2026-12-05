@@ -3818,13 +3818,14 @@ renderCart();
   var m=document.querySelector('meta[name="robots"]'); if(m) m.setAttribute('content','noindex,nofollow');
   var armed=false;
   function busy(){
-    var a=document.getElementById('cart-drawer'),b=document.getElementById('checkout-screen');
-    return (a&&a.classList.contains('open'))||(b&&b.classList.contains('open'))||document.getElementById('order-confirmation')||document.querySelector('[class*="razorpay"]');
+    var a=document.getElementById('cart-drawer'),c=document.getElementById('checkout-screen');
+    return !!((a&&a.classList.contains('open'))||(c&&c.classList.contains('open'))||document.getElementById('order-confirmation'));
   }
+  function say(v){try{parent.postMessage({ashwiniCart:v},location.origin);}catch(e){}}
   setInterval(function(){
-    if(busy()){armed=true;return;}
-    if(armed){armed=false;try{parent.postMessage({ashwiniCart:'closed'},location.origin);}catch(e){}}
-  },350);
+    if(busy()){armed=true;say('open');return;}
+    if(armed){armed=false;say('closed');}
+  },300);
 })();
 </script>
 </body>
