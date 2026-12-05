@@ -3922,5 +3922,61 @@ renderCart();
   });
 })();
 </script>
+<style>
+/* gentle motion: only opacity/transform (cheap for the browser), off when the visitor asks for reduced motion */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--d,0s)}
+.rv.rv-in{opacity:1;transform:none}
+header,.site-header{transition:box-shadow .25s ease}
+header.scrolled,.site-header.scrolled{box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.btn:active,.add-cart:active,.add:active,.qa:active,.checkout-button:active,.product-quantity button:active,.qty button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){
+  .product-grid .card .g-slide>img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .product-grid .card:hover .g-slide>img{transform:scale(1.045)}
+  .mc .im img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .mc:hover .im img.p{transform:scale(1.045)}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1 !important;transform:none !important;transition:none !important}
+  .product-grid .card .g-slide>img,.mc .im img{transition:none !important;transform:none !important}
+}
+</style><script>
+/* sections fade up once as they scroll into view. Starts on the first scroll/touch, so the page is fully visible until a person is actually using it. */
+(function(){
+  var embedded=false; try{ embedded = window.self!==window.top; }catch(e){ embedded=true; }
+  var reduce=false; try{ reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var h=document.querySelector('header');
+  if(h&&!embedded){
+    var ticking=false;
+    var paint=function(){ ticking=false; h.classList.toggle('scrolled',(window.scrollY||0)>8); };
+    window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(paint); } },{passive:true});
+    paint();
+  }
+  if(reduce||embedded||!('IntersectionObserver' in window)) return;
+  var SEL='.section-head,.product-grid .card,.reviews h2,.rv-card,.band-grid>*,.about-grid>*,.contact-grid>*,.tile,.faq h2,.faq details,.rvc,.mc,.sec-h,.sec-s';
+  var started=false;
+  function start(){
+    if(started) return; started=true;
+    ['scroll','wheel','touchstart','keydown','pointerdown'].forEach(function(t){ window.removeEventListener(t,start); });
+    var vh=window.innerHeight||800, els=[].slice.call(document.querySelectorAll(SEL));
+    var io=new IntersectionObserver(function(entries){
+      var n=0;
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var el=en.target; io.unobserve(el);
+        el.style.setProperty('--d',Math.min(n++,4)*0.06+'s');
+        requestAnimationFrame(function(){ el.classList.add('rv-in'); });
+        var done=function(){ el.classList.remove('rv','rv-in'); el.style.removeProperty('--d'); el.removeEventListener('transitionend',done); };
+        el.addEventListener('transitionend',done);
+        setTimeout(done,1200);
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){
+      if(el.getBoundingClientRect().top < vh) return;   /* already on screen or above: leave alone */
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
+  ['scroll','wheel','touchstart','keydown','pointerdown'].forEach(function(t){ window.addEventListener(t,start,{passive:true,once:true}); });
+})();
+</script>
 </body>
 </html>
