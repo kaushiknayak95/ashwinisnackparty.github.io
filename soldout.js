@@ -11,4 +11,4 @@
   Example with two products sold out:
     window.SOLD_OUT = ["muruku", "nippat"];
 */
-window.SOLD_OUT = [];
+window.SOLD_OUT = [ "nippat"];
