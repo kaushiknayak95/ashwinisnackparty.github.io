@@ -199,25 +199,37 @@ footer.site-footer{background:#000;color:#fff;margin-top:0}
 </footer>
 <script>
 (function(){
-  /* open the cart right here on the product page (index.html runs inside an overlay) */
-  var frame=null,beat=0,opened=0;
-  function openCartHere(e){
-    if(e)e.preventDefault();
+  /* the cart is the home page's own cart, preloaded invisibly so it opens instantly */
+  var frame=null,ready=false,shown=false,want=false,seen=false,idle=0,shownAt=0;
+  var SRC='/?embed=1&v=20261205c';
+  function make(){
     if(frame)return;
     frame=document.createElement('iframe');
-    frame.src='/?embed=1&t='+Date.now()+'#cart';frame.title='Your cart';frame.setAttribute('allow','payment *');
-    frame.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:1000;background:transparent;color-scheme:normal';
-    document.body.appendChild(frame);document.body.style.overflow='hidden';opened=Date.now();beat=Date.now();seen=false;idle=0;
+    frame.src=SRC;frame.title='Your cart';frame.setAttribute('allow','payment *');frame.setAttribute('aria-hidden','true');
+    frame.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:1000;background:transparent;color-scheme:normal;visibility:hidden;pointer-events:none';
+    frame.addEventListener('load',function(){ready=true;if(want){want=false;show();}});
+    document.body.appendChild(frame);
   }
-  function closeCartHere(){
-    if(frame){frame.remove();frame=null;}document.body.style.overflow='';document.documentElement.style.overflow='';document.body.style.position='';document.body.style.top='';
+  function show(){
+    if(!frame||!ready){want=true;make();return;}
+    try{
+      var w=frame.contentWindow;
+      w.eval("try{cart=JSON.parse(localStorage.getItem('ashwiniCart'))||[];}catch(e){cart=[];} renderCart();");
+      frame.style.visibility='visible';frame.style.pointerEvents='auto';frame.removeAttribute('aria-hidden');
+      document.body.style.overflow='hidden';shown=true;seen=false;idle=0;shownAt=Date.now();
+      requestAnimationFrame(function(){requestAnimationFrame(function(){try{w.openCart();}catch(e){}});});
+    }catch(e){location.href='/#cart';}
+  }
+  function hide(){
+    if(!shown)return;shown=false;
+    if(frame){frame.style.visibility='hidden';frame.style.pointerEvents='none';frame.setAttribute('aria-hidden','true');}
+    document.body.style.overflow='';document.documentElement.style.overflow='';document.body.style.position='';document.body.style.top='';
     try{var c=JSON.parse(localStorage.getItem('ashwiniCart'))||[];var n=c.reduce(function(a,i){return a+(+i.quantity||0)},0);var el=document.getElementById('cart-count');if(el)el.textContent=n;}catch(x){}
   }
-  window.addEventListener('message',function(ev){if(ev.origin!==location.origin||!ev.data)return;if(ev.data.ashwiniCart==='open')beat=Date.now();if(ev.data.ashwiniCart==='closed')closeCartHere();});
-  /* the cart overlay is same-origin, so look at it directly: close it as soon as nothing in it is open */
-  var seen=false,idle=0;
+  window.addEventListener('message',function(ev){if(ev.origin===location.origin&&ev.data&&ev.data.ashwiniCart==='closed')hide();});
+  /* the overlay is same-origin: close it as soon as nothing in it is open */
   setInterval(function(){
-    if(!frame)return;
+    if(!shown)return;
     var open=false;
     try{
       var d=frame.contentDocument,a=d&&d.getElementById('cart-drawer'),c=d&&d.getElementById('checkout-screen');
@@ -225,9 +237,11 @@ footer.site-footer{background:#000;color:#fff;margin-top:0}
     }catch(e){open=true;}
     if(open){seen=true;idle=0;return;}
     idle++;
-    if((seen&&idle>=2)||(!seen&&Date.now()-opened>8000))closeCartHere();
+    if((seen&&idle>=2)||(!seen&&Date.now()-shownAt>5000))hide();
   },300);
-  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href="/#cart"]');if(a)openCartHere(ev);});
+  document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href="/#cart"]');if(a){ev.preventDefault();show();}});
+  function warm(){make();}
+  if(document.readyState==='complete')setTimeout(warm,300);else window.addEventListener('load',function(){setTimeout(warm,300);});
 })();
 (function(){
   var NAME="Koduballe (200g)", PRICE=65, q=1, KEY='ashwiniCart';
