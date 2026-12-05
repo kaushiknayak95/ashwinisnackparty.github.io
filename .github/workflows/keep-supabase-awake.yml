@@ -2,36 +2,40 @@ name: Keep Supabase awake
 
 on:
   schedule:
-    - cron: '17 3 */3 * *'
-  workflow_dispatch:
+    - cron: '17 3 */3 * *'   # every 3 days
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Read one row from the database
+      - name: Run the keepalive check on the database
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-          SUPABASE_TABLE: ${{ secrets.SUPABASE_TABLE }}
         run: |
-          set -e
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ] || [ -z "$SUPABASE_TABLE" ]; then
-            echo "A secret is missing."
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "A secret is missing (SUPABASE_URL or SUPABASE_ANON_KEY)."
             exit 1
           fi
+          # 1) is the key accepted at all? (information only)
+          kc=$(curl -s -o /dev/null -w "%{http_code}" "$SUPABASE_URL/auth/v1/settings" -H "apikey: $SUPABASE_ANON_KEY")
+          echo "Key check answered: $kc  (200 = key accepted)"
+          # 2) call the small keepalive function that reads the database
           if [ "${SUPABASE_ANON_KEY#sb_}" != "$SUPABASE_ANON_KEY" ]; then
-            code=$(curl -s -o /dev/null -w "%{http_code}" \
-              "$SUPABASE_URL/rest/v1/$SUPABASE_TABLE?select=*&limit=1" \
-              -H "apikey: $SUPABASE_ANON_KEY")
+            code=$(curl -s -o /tmp/body.txt -w "%{http_code}" -X POST \
+              "$SUPABASE_URL/rest/v1/rpc/keepalive" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "Content-Type: application/json" -d '{}')
           else
-            code=$(curl -s -o /dev/null -w "%{http_code}" \
-              "$SUPABASE_URL/rest/v1/$SUPABASE_TABLE?select=*&limit=1" \
-              -H "apikey: $SUPABASE_ANON_KEY" \
-              -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+            code=$(curl -s -o /tmp/body.txt -w "%{http_code}" -X POST \
+              "$SUPABASE_URL/rest/v1/rpc/keepalive" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              -H "Content-Type: application/json" -d '{}')
           fi
-          echo "Supabase answered: $code"
+          echo "Keepalive answered: $code"
+          echo "Reply from Supabase:"
+          head -c 400 /tmp/body.txt; echo
           if [ "$code" != "200" ]; then
-            echo "Expected 200. Check the project URL, key and table name."
+            echo "Expected 200. Read the reply above."
             exit 1
           fi
